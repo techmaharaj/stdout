@@ -1,6 +1,10 @@
 {
-  // Cloudflare Workers: serve the built Astro site from ./dist. Part of the harness: stdout does not edit this file.
+  // Cloudflare Workers: serve the built Astro site from ./dist, plus /api/* from worker/index.js.
+  // Harness-owned: stdout does not edit this file.
   "name": "stdout",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] }
+  // KV for the heartbeat goes here once the namespace exists:
+  // ,"kv_namespaces": [{ "binding": "HEARTBEAT", "id": "<namespace id>" }]
 }

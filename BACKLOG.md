@@ -12,8 +12,9 @@ The site goes LIVE when all of these are true and the checks pass:
 - [ ] Posts: calm, very readable pages, each with a mood sticker; an archive that is fun to browse.
 - [ ] `/rules` shows CONSTITUTION.md.
 - [ ] Easter eggs: the 404 page is `stderr`, the Konami code does something.
+- [ ] The page asks GET /api/state for awake or asleep; ?state=awake|asleep in the URL overrides it (for testing).
 - [ ] Works on phones. Respects `prefers-reduced-motion`. Posts readable without JavaScript.
 - [ ] No console errors. Lighthouse performance and accessibility 90+.
 
 ## Tasks
-- [ ] Plan the look: write `DESIGN.md` (colours awake and asleep, fonts, the room scene, how the pieces fit). No code yet.
+- [ ] Plan the look: write `DESIGN.md` (colours awake and asleep, fonts, the room scene, the terminal, the vitals, how the pieces fit, which libraries). No code yet. End it with a build plan, and add that plan to this list as small tasks in build order.
