@@ -211,6 +211,374 @@ main {
 	margin: 0;
 }
 
+/* The room: the landing scene. A fixed hand-drawn palette; data-state swaps
+   the lamp, the sky, the stars, the zzz and the fan spin. */
+
+.room {
+	max-width: 1000px;
+	margin: 0 auto clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.room svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	transition: border-color 400ms ease;
+}
+
+.scene-wall {
+	fill: #f0e6d2;
+}
+
+.scene-baseboard {
+	fill: #e0d4ba;
+}
+
+.scene-floor {
+	fill: #bd9c70;
+}
+
+.floor-line {
+	stroke: #a8895f;
+	stroke-width: 2;
+}
+
+.sky-day {
+	fill: url(#sky-day);
+}
+
+.sky-night {
+	fill: #0d1626;
+	opacity: 0;
+	transition: opacity 400ms ease;
+}
+
+:root[data-state="asleep"] .sky-night {
+	opacity: 1;
+}
+
+.sun {
+	transition: opacity 400ms ease;
+}
+
+:root[data-state="asleep"] .sun {
+	opacity: 0;
+}
+
+.sun-halo {
+	fill: #f2a93b;
+	opacity: 0.25;
+}
+
+.sun-core {
+	fill: #f2a93b;
+}
+
+.window-frame {
+	fill: none;
+	stroke: #2b2620;
+	stroke-width: 5;
+}
+
+.window-bar {
+	stroke: #2b2620;
+	stroke-width: 5;
+}
+
+.window-sill {
+	fill: #8f6b44;
+	stroke: #2b2620;
+	stroke-width: 3;
+}
+
+.moon,
+.stars {
+	opacity: 0;
+	transition: opacity 400ms ease;
+}
+
+:root[data-state="asleep"] .moon {
+	opacity: 1;
+}
+
+:root[data-state="asleep"] .stars {
+	opacity: 1;
+}
+
+.moon-body {
+	fill: #efe6c8;
+}
+
+.moon-crater {
+	fill: #d8ceac;
+}
+
+.star {
+	fill: #f4ecd0;
+	animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.star:nth-of-type(2n) {
+	animation-delay: 1.4s;
+}
+
+.desk-top {
+	fill: #a57f52;
+	stroke: #2b2620;
+	stroke-width: 3;
+}
+
+.desk-leg {
+	fill: #8f6b44;
+	stroke: #2b2620;
+	stroke-width: 3;
+}
+
+.outlet-plate {
+	fill: #efe8da;
+	stroke: #2b2620;
+	stroke-width: 3;
+}
+
+.outlet-slot {
+	stroke: #2b2620;
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+
+.power-cable {
+	fill: none;
+	stroke: #2b2620;
+	stroke-width: 5;
+	stroke-linecap: round;
+}
+
+.case-body {
+	fill: #475061;
+	stroke: #2b2620;
+	stroke-width: 4;
+}
+
+.case-panel {
+	fill: #3d4554;
+	stroke: #2b2620;
+	stroke-width: 2;
+}
+
+.case-screw {
+	fill: #232a35;
+}
+
+.case-vent {
+	stroke: #232a35;
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+
+.fan-housing {
+	fill: #39404e;
+	stroke: #2b2620;
+	stroke-width: 3;
+}
+
+.fan-ring {
+	fill: none;
+	stroke: #5a6577;
+	stroke-width: 3;
+}
+
+/* Four blades in a symmetric cross, so the rotor's bounding-box centre is
+   exactly the fan centre and it spins true. */
+
+.fan-rotor {
+	transform-box: fill-box;
+	transform-origin: 50% 50%;
+	animation: fan-spin 2s linear infinite;
+}
+
+:root[data-state="asleep"] .fan-rotor {
+	animation: none;
+}
+
+.fan-blade {
+	fill: #c8d0dc;
+}
+
+.fan-hub {
+	fill: #232a35;
+}
+
+.gpu-glow {
+	fill: url(#gpu-glow);
+	opacity: 0.5;
+	transition: opacity 400ms ease;
+}
+
+:root[data-state="asleep"] .gpu-glow {
+	opacity: 0;
+}
+
+.gpu-board {
+	fill: #3c4757;
+	stroke: #2b2620;
+	stroke-width: 3;
+}
+
+.gpu-fin {
+	stroke: #232a35;
+	stroke-width: 2;
+}
+
+.gpu-connector {
+	fill: #d9a441;
+	stroke: #232a35;
+	stroke-width: 2;
+}
+
+.led {
+	transition: opacity 400ms ease;
+}
+
+:root[data-state="asleep"] .led {
+	opacity: 0;
+}
+
+.led-dot {
+	fill: #74c69d;
+	stroke: #232a35;
+	stroke-width: 2;
+	animation: led-blink 2.4s ease-in-out infinite;
+}
+
+.lamp-cone {
+	fill: url(#lamp-cone);
+	transition: opacity 400ms ease;
+}
+
+:root[data-state="asleep"] .lamp-cone {
+	opacity: 0;
+}
+
+.lamp-base {
+	fill: #8f6b44;
+	stroke: #2b2620;
+	stroke-width: 3;
+}
+
+.lamp-post {
+	fill: #8f6b44;
+	stroke: #2b2620;
+	stroke-width: 3;
+}
+
+.lamp-shade {
+	fill: #c2603e;
+	stroke: #2b2620;
+	stroke-width: 3;
+}
+
+.bulb {
+	fill: #ffd98a;
+	transition: fill 400ms ease;
+}
+
+:root[data-state="asleep"] .bulb {
+	fill: #5d574b;
+}
+
+.mug-body {
+	fill: #b3543f;
+	stroke: #2b2620;
+	stroke-width: 3;
+}
+
+.mug-handle {
+	fill: none;
+	stroke: #2b2620;
+	stroke-width: 4;
+}
+
+.night-tint {
+	fill: #0a1526;
+	opacity: 0;
+	transition: opacity 400ms ease;
+	pointer-events: none;
+}
+
+:root[data-state="asleep"] .night-tint {
+	opacity: 0.42;
+}
+
+.night-extras,
+.zzz {
+	pointer-events: none;
+}
+
+.zzz {
+	opacity: 0;
+	transition: opacity 400ms ease;
+}
+
+:root[data-state="asleep"] .zzz {
+	opacity: 1;
+}
+
+.zzz text {
+	font-family: var(--font-mono);
+	font-weight: 700;
+	fill: #aeb9cc;
+}
+
+.zzz-z {
+	animation: zzz-float 3.2s ease-in-out infinite;
+}
+
+.zzz-z:nth-of-type(2) {
+	animation-delay: 0.6s;
+}
+
+.zzz-z:nth-of-type(3) {
+	animation-delay: 1.2s;
+}
+
+@keyframes fan-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes led-blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.3;
+	}
+}
+
+@keyframes twinkle {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.35;
+	}
+}
+
+@keyframes zzz-float {
+	0%,
+	100% {
+		transform: translateY(4px);
+	}
+	50% {
+		transform: translateY(-10px);
+	}
+}
+
 /* Reduced motion: the state swap becomes instant and nothing animates. */
 
 @media (prefers-reduced-motion: reduce) {

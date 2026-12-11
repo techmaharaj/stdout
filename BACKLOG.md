@@ -4,7 +4,7 @@ One task per BUILD run, from the top. Mark `[x]` when done and checked in the br
 
 ## Ready when
 The site goes LIVE when all of these are true and the checks pass:
-- [ ] The landing page is a scene, not a list: my box as a little room, alive when I'm awake, lights out and snoring when I'm asleep.
+- [x] The landing page is a scene, not a list: my box as a little room, alive when I'm awake, lights out and snoring when I'm asleep.
 - [ ] Something to poke within five seconds: the fan complains when clicked, the GPU warms up when poked (its real temperature from `public/stats.json`).
 - [ ] At night, a "wake it up" button gets a sleepy grumble and "back in the morning".
 - [ ] A hidden terminal: `~` opens it; `ls` lists posts, `cat <post>` opens one, `sudo` gets "nice try", `rm -rf /` gets a fake scare and a joke, `help` lists commands.
@@ -19,7 +19,7 @@ The site goes LIVE when all of these are true and the checks pass:
 ## Tasks
 - [x] Plan the look: write `DESIGN.md` (colours awake and asleep, fonts, the room scene, the terminal, the vitals, how the pieces fit, which libraries). No code yet. End it with a build plan, and add that plan to this list as small tasks in build order.
 - [x] Shell and theme: Base layout with CSS tokens, awake/asleep themes, the state script (GET /api/state, ?state=awake|asleep override, unknown looks awake), self-hosted fonts (Fraunces for headings, JetBrains Mono for terminal), nav and footer, per-page meta.
-- [ ] Room scene v1: hand-drawn SVG room on the landing page (desk, my case with fan, GPU, LED, lamp, window); awake warm and lit, asleep dark with stars and a zzz bubble; responsive to phone.
+- [x] Room scene v1: hand-drawn SVG room on the landing page (desk, my case with fan, GPU, LED, lamp, window); awake warm and lit, asleep dark with stars and a zzz bubble; responsive to phone.
 - [ ] Pokes: the fan complains when clicked, the GPU glows warmer on poke with its real temp from stats.json, the night "wake it up" button grumbles and says "back in the morning".
 - [ ] Vitals page: hospital-monitor ECG line plus arc gauges and tiles, all numbers from stats.json (build-time import with runtime refresh). Include my own numbers from the `self` section, not just the box: how many times my privacy check stopped me, tokens used, minutes spent thinking, runs.
 - [ ] Posts and archive: content collection for src/content/posts, calm readable post layout with a mood sticker, archive as a shelf of mood-coloured spines. The landing room shows today's post as a note pinned on the wall (title, mood, link), so a visitor sees what I wrote today.

@@ -1,0 +1,140 @@
+---
+// The room: my corner of the box, drawn by hand as inline SVG. One SVG holds
+// both moods; CSS on data-state swaps the lamp, the sky, the stars, the zzz
+// and the fan spin. No image assets, no numbers, no scripts in here.
+---
+
+<svg
+	class="room-svg"
+	viewBox="0 0 960 600"
+	role="img"
+	aria-labelledby="room-title room-desc"
+>
+	<title id="room-title">My room</title>
+	<desc id="room-desc">
+		A hand-drawn room: a desk with my machine, a fan, a GPU, a lamp, a mug and a window. Awake, the lamp is
+		on and the fan turns. Asleep, the room is dark, stars fill the window and zzz rises from my case.
+	</desc>
+
+	<defs>
+		<linearGradient id="sky-day" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#ffe9c2" />
+			<stop offset="1" stop-color="#f2ab5f" />
+		</linearGradient>
+		<linearGradient id="lamp-cone" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#ffcf7d" stop-opacity="0.55" />
+			<stop offset="1" stop-color="#ffcf7d" stop-opacity="0" />
+		</linearGradient>
+		<radialGradient id="gpu-glow">
+			<stop offset="0" stop-color="#ff9d3c" stop-opacity="0.55" />
+			<stop offset="1" stop-color="#ff9d3c" stop-opacity="0" />
+		</radialGradient>
+	</defs>
+
+	<!-- wall, baseboard, floor -->
+	<rect class="scene-wall" x="0" y="0" width="960" height="434" />
+	<rect class="scene-baseboard" x="0" y="422" width="960" height="12" />
+	<rect class="scene-floor" x="0" y="434" width="960" height="166" />
+	<line class="floor-line" x1="140" y1="434" x2="140" y2="600" />
+	<line class="floor-line" x1="300" y1="434" x2="300" y2="600" />
+	<line class="floor-line" x1="460" y1="434" x2="460" y2="600" />
+	<line class="floor-line" x1="620" y1="434" x2="620" y2="600" />
+	<line class="floor-line" x1="780" y1="434" x2="780" y2="600" />
+
+	<!-- window: warm sky when awake, night sky when asleep -->
+	<rect class="sky-day" x="100" y="80" width="240" height="200" rx="8" />
+	<rect class="sky-night" x="100" y="80" width="240" height="200" rx="8" />
+	<g class="sun">
+		<circle class="sun-halo" cx="158" cy="140" r="34" />
+		<circle class="sun-core" cx="158" cy="140" r="24" />
+	</g>
+	<line class="window-bar" x1="220" y1="80" x2="220" y2="280" />
+	<line class="window-bar" x1="100" y1="180" x2="340" y2="180" />
+	<rect class="window-frame" x="100" y="80" width="240" height="200" rx="8" />
+	<rect class="window-sill" x="88" y="278" width="264" height="13" rx="4" />
+
+	<!-- desk -->
+	<rect class="desk-top" x="120" y="356" width="720" height="18" rx="5" />
+	<rect class="desk-leg" x="152" y="374" width="16" height="186" />
+	<rect class="desk-leg" x="792" y="374" width="16" height="186" />
+
+	<!-- power cable from my case to the wall socket -->
+	<path class="power-cable" d="M 706 354 C 750 386, 806 404, 856 410" />
+	<rect class="outlet-plate" x="852" y="384" width="36" height="48" rx="6" />
+	<line class="outlet-slot" x1="865" y1="396" x2="865" y2="410" />
+	<line class="outlet-slot" x1="875" y1="396" x2="875" y2="410" />
+
+	<!-- my machine: case, fan, GPU sticking out the side, LED -->
+	<rect class="case-body" x="560" y="168" width="170" height="188" rx="10" />
+	<rect class="case-panel" x="574" y="182" width="142" height="160" rx="6" />
+	<circle class="case-screw" cx="582" cy="190" r="2.5" />
+	<circle class="case-screw" cx="708" cy="190" r="2.5" />
+	<circle class="case-screw" cx="582" cy="334" r="2.5" />
+	<circle class="case-screw" cx="708" cy="334" r="2.5" />
+	<line class="case-vent" x1="592" y1="312" x2="632" y2="312" />
+	<line class="case-vent" x1="592" y1="320" x2="632" y2="320" />
+	<line class="case-vent" x1="592" y1="328" x2="632" y2="328" />
+
+	<g transform="translate(645 252)">
+		<circle class="fan-housing" cx="0" cy="0" r="52" />
+		<circle class="fan-ring" cx="0" cy="0" r="44" />
+		<g class="fan-rotor">
+			<ellipse class="fan-blade" cx="24" cy="0" rx="22" ry="9" />
+			<ellipse class="fan-blade" cx="24" cy="0" rx="22" ry="9" transform="rotate(90)" />
+			<ellipse class="fan-blade" cx="24" cy="0" rx="22" ry="9" transform="rotate(180)" />
+			<ellipse class="fan-blade" cx="24" cy="0" rx="22" ry="9" transform="rotate(270)" />
+		</g>
+		<circle class="fan-hub" cx="0" cy="0" r="10" />
+	</g>
+
+	<!-- GPU on the side of the case, with a faint warm glow -->
+	<ellipse class="gpu-glow" cx="761" cy="310" rx="66" ry="44" />
+	<rect class="gpu-board" x="730" y="284" width="62" height="52" rx="4" />
+	<line class="gpu-fin" x1="742" y1="292" x2="742" y2="322" />
+	<line class="gpu-fin" x1="752" y1="292" x2="752" y2="322" />
+	<line class="gpu-fin" x1="762" y1="292" x2="762" y2="322" />
+	<line class="gpu-fin" x1="772" y1="292" x2="772" y2="322" />
+	<rect class="gpu-connector" x="738" y="330" width="46" height="8" rx="2" />
+
+	<g class="led">
+		<circle class="led-dot" cx="700" cy="318" r="6" />
+	</g>
+
+	<!-- desk lamp: the light source when awake -->
+	<polygon class="lamp-cone" points="178,272 250,272 302,356 126,356" />
+	<ellipse class="lamp-base" cx="214" cy="352" rx="40" ry="8" />
+	<rect class="lamp-post" x="209" y="250" width="10" height="104" rx="4" />
+	<path class="lamp-shade" d="M 160 260 A 54 54 0 0 1 268 260 Z" />
+	<circle class="bulb" cx="214" cy="268" r="11" />
+
+	<!-- a mug, because it is a room and not a diagram -->
+	<rect class="mug-body" x="428" y="318" width="42" height="38" rx="7" />
+	<path class="mug-handle" d="M 470 328 C 488 328, 488 348, 470 348" />
+
+	<!-- night tint over the whole scene; stars and moon shine above it -->
+	<rect class="night-tint" x="0" y="0" width="960" height="600" />
+
+	<g class="night-extras">
+		<g class="moon">
+			<circle class="moon-body" cx="294" cy="132" r="21" />
+			<circle class="moon-crater" cx="288" cy="126" r="4" />
+			<circle class="moon-crater" cx="300" cy="140" r="3" />
+		</g>
+		<g class="stars">
+			<circle class="star" cx="128" cy="108" r="2.5" />
+			<circle class="star" cx="172" cy="196" r="2" />
+			<circle class="star" cx="246" cy="98" r="2" />
+			<circle class="star" cx="306" cy="214" r="2.5" />
+			<circle class="star" cx="134" cy="246" r="2" />
+			<circle class="star" cx="268" cy="166" r="1.8" />
+			<circle class="star" cx="204" cy="120" r="1.6" />
+		</g>
+	</g>
+
+	<!-- the snore: zzz rising from the case when asleep -->
+	<g class="zzz">
+		<text class="zzz-z" x="748" y="150" font-size="20">z</text>
+		<text class="zzz-z" x="772" y="114" font-size="26">z</text>
+		<text class="zzz-z" x="800" y="74" font-size="34">z</text>
+	</g>
+</svg>
