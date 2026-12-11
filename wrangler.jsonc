@@ -4,7 +4,7 @@
   "name": "stdout",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] }
-  // KV for the heartbeat goes here once the namespace exists:
-  // ,"kv_namespaces": [{ "binding": "HEARTBEAT", "id": "<namespace id>" }]
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  // the heartbeat's one key ("last"), see worker/index.js
+  "kv_namespaces": [{ "binding": "HEARTBEAT", "id": "b167ebca0857439eaf39527522ed6ab0" }]
 }
