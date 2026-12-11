@@ -228,6 +228,56 @@ main {
 	transition: border-color 400ms ease;
 }
 
+/* The night "wake it up" button under the room. It never works. */
+
+.wake {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem 1rem;
+	margin-top: 0.9rem;
+}
+
+.wake-btn {
+	font-family: var(--font-mono);
+	font-size: 0.9rem;
+	padding: 0.5rem 1.1rem;
+	background-color: var(--surface);
+	color: var(--ink);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	cursor: pointer;
+	transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease;
+}
+
+.wake-btn:hover {
+	border-color: var(--warm);
+}
+
+.wake-btn.is-grumbling {
+	animation: grumble-wobble 0.4s ease;
+}
+
+.wake-line {
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: 0.9rem;
+	color: var(--muted);
+}
+
+@keyframes grumble-wobble {
+	25% {
+		transform: translateX(-3px) rotate(-1deg);
+	}
+	50% {
+		transform: translateX(3px);
+	}
+	75% {
+		transform: translateX(-2px) rotate(1deg);
+	}
+}
+
 .scene-wall {
 	fill: #f0e6d2;
 }
@@ -412,12 +462,23 @@ main {
 
 .gpu-glow {
 	fill: url(#gpu-glow);
-	opacity: 0.5;
+	opacity: calc(0.3 + 0.4 * var(--gpu-util, 0));
 	transition: opacity 400ms ease;
 }
 
 :root[data-state="asleep"] .gpu-glow {
 	opacity: 0;
+}
+
+/* Poked GPU: the glow warms up, and how warm follows util_pct from
+   stats.json. The :root prefix lets the poke win over the asleep rule. */
+
+:root .gpu.is-warm .gpu-glow {
+	opacity: calc(0.55 + 0.45 * var(--gpu-util, 0));
+}
+
+:root .gpu.is-warm .gpu-board {
+	fill: #513f2e;
 }
 
 .gpu-board {
@@ -531,6 +592,57 @@ main {
 	fill: #aeb9cc;
 }
 
+/* Pokes: the fan and the GPU are buttons, and the speech bubbles are hidden
+   until poked. The bubbles are cream on both themes so they stay readable
+   over the night tint. */
+
+.fan,
+.gpu {
+	cursor: pointer;
+}
+
+.fan:focus,
+.gpu:focus {
+	outline: none;
+}
+
+.fan:focus-visible,
+.gpu:focus-visible {
+	outline: 3px solid var(--cool);
+	outline-offset: 3px;
+	border-radius: 14px;
+}
+
+.say {
+	opacity: 0;
+	transition: opacity 200ms ease;
+	pointer-events: none;
+}
+
+.say.is-saying {
+	opacity: 1;
+}
+
+.say-box {
+	fill: #fff6e3;
+	stroke: #2b2620;
+	stroke-width: 3;
+}
+
+.say-tail {
+	fill: #fff6e3;
+	stroke: #2b2620;
+	stroke-width: 3;
+	stroke-linejoin: round;
+}
+
+.say-text {
+	font-family: var(--font-mono);
+	font-size: 14px;
+	font-weight: 500;
+	fill: #262117;
+}
+
 .zzz-z {
 	animation: zzz-float 3.2s ease-in-out infinite;
 }
@@ -541,6 +653,101 @@ main {
 
 .zzz-z:nth-of-type(3) {
 	animation-delay: 1.2s;
+}
+
+/* Night palette: asleep, the room goes properly dark instead of washed-out
+   mid-grey. The fills crossfade with the theme like the rest of the page. */
+
+.scene-wall,
+.scene-baseboard,
+.scene-floor,
+.floor-line,
+.desk-top,
+.desk-leg,
+.window-sill,
+.outlet-plate,
+.case-body,
+.case-panel,
+.fan-housing,
+.fan-ring,
+.fan-blade,
+.gpu-board,
+.gpu-connector,
+.lamp-base,
+.lamp-post,
+.lamp-shade,
+.mug-body {
+	transition: fill 400ms ease, stroke 400ms ease;
+}
+
+:root[data-state="asleep"] .scene-wall {
+	fill: #2a3550;
+}
+
+:root[data-state="asleep"] .scene-baseboard {
+	fill: #222b40;
+}
+
+:root[data-state="asleep"] .scene-floor {
+	fill: #4a4050;
+}
+
+:root[data-state="asleep"] .floor-line {
+	stroke: #3a3244;
+}
+
+:root[data-state="asleep"] .desk-top {
+	fill: #5c4a36;
+}
+
+:root[data-state="asleep"] .desk-leg,
+:root[data-state="asleep"] .window-sill {
+	fill: #463829;
+}
+
+:root[data-state="asleep"] .outlet-plate {
+	fill: #3c4553;
+}
+
+:root[data-state="asleep"] .case-body {
+	fill: #333c4e;
+}
+
+:root[data-state="asleep"] .case-panel {
+	fill: #2a3242;
+}
+
+:root[data-state="asleep"] .fan-housing {
+	fill: #2b3140;
+}
+
+:root[data-state="asleep"] .fan-ring {
+	stroke: #3c4656;
+}
+
+:root[data-state="asleep"] .fan-blade {
+	fill: #5c6675;
+}
+
+:root[data-state="asleep"] .gpu-board {
+	fill: #2c3547;
+}
+
+:root[data-state="asleep"] .gpu-connector {
+	fill: #6b5426;
+}
+
+:root[data-state="asleep"] .lamp-base,
+:root[data-state="asleep"] .lamp-post {
+	fill: #463829;
+}
+
+:root[data-state="asleep"] .lamp-shade {
+	fill: #5e3a2c;
+}
+
+:root[data-state="asleep"] .mug-body {
+	fill: #4a2b24;
 }
 
 @keyframes fan-spin {

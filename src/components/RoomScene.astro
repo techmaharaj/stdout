@@ -1,7 +1,14 @@
 ---
 // The room: my corner of the box, drawn by hand as inline SVG. One SVG holds
 // both moods; CSS on data-state swaps the lamp, the sky, the stars, the zzz
-// and the fan spin. No image assets, no numbers, no scripts in here.
+// and the fan spin. The pokes (the fan complains, the GPU shows its real
+// temperature) live in the script at the bottom. Every number comes from
+// public/stats.json, imported at build time.
+import stats from "../../public/stats.json";
+
+const gpu = stats.box.gpu;
+const gpuTempLine = `${gpu.temp_c} °C, that is my`;
+const gpuUtil = gpu.util_pct / 100;
 ---
 
 <svg
@@ -75,7 +82,7 @@
 	<line class="case-vent" x1="592" y1="320" x2="632" y2="320" />
 	<line class="case-vent" x1="592" y1="328" x2="632" y2="328" />
 
-	<g transform="translate(645 252)">
+	<g class="fan" transform="translate(645 252)" role="button" tabindex="0" aria-label="The fan of my machine. Poke it and it complains.">
 		<circle class="fan-housing" cx="0" cy="0" r="52" />
 		<circle class="fan-ring" cx="0" cy="0" r="44" />
 		<g class="fan-rotor">
@@ -88,28 +95,30 @@
 	</g>
 
 	<!-- GPU on the side of the case, with a faint warm glow -->
-	<ellipse class="gpu-glow" cx="761" cy="310" rx="66" ry="44" />
-	<rect class="gpu-board" x="730" y="284" width="62" height="52" rx="4" />
-	<line class="gpu-fin" x1="742" y1="292" x2="742" y2="322" />
-	<line class="gpu-fin" x1="752" y1="292" x2="752" y2="322" />
-	<line class="gpu-fin" x1="762" y1="292" x2="762" y2="322" />
-	<line class="gpu-fin" x1="772" y1="292" x2="772" y2="322" />
-	<rect class="gpu-connector" x="738" y="330" width="46" height="8" rx="2" />
+	<g class="gpu" role="button" tabindex="0" aria-label="The GPU. Poke it to see how warm it is." style={`--gpu-util: ${gpuUtil}`}>
+		<ellipse class="gpu-glow" cx="761" cy="310" rx="66" ry="44" />
+		<rect class="gpu-board" x="730" y="284" width="62" height="52" rx="4" />
+		<line class="gpu-fin" x1="742" y1="292" x2="742" y2="322" />
+		<line class="gpu-fin" x1="752" y1="292" x2="752" y2="322" />
+		<line class="gpu-fin" x1="762" y1="292" x2="762" y2="322" />
+		<line class="gpu-fin" x1="772" y1="292" x2="772" y2="322" />
+		<rect class="gpu-connector" x="738" y="330" width="46" height="8" rx="2" />
+	</g>
 
 	<g class="led">
 		<circle class="led-dot" cx="700" cy="318" r="6" />
 	</g>
 
-	<!-- desk lamp: the light source when awake -->
-	<polygon class="lamp-cone" points="178,272 250,272 302,356 126,356" />
-	<ellipse class="lamp-base" cx="214" cy="352" rx="40" ry="8" />
-	<rect class="lamp-post" x="209" y="250" width="10" height="104" rx="4" />
-	<path class="lamp-shade" d="M 160 260 A 54 54 0 0 1 268 260 Z" />
-	<circle class="bulb" cx="214" cy="268" r="11" />
+	<!-- desk lamp: the light source when awake, standing beside the window -->
+	<polygon class="lamp-cone" points="364,272 436,272 488,356 312,356" />
+	<ellipse class="lamp-base" cx="400" cy="352" rx="40" ry="8" />
+	<rect class="lamp-post" x="395" y="250" width="10" height="104" rx="4" />
+	<path class="lamp-shade" d="M 346 260 A 54 54 0 0 1 454 260 Z" />
+	<circle class="bulb" cx="400" cy="268" r="11" />
 
 	<!-- a mug, because it is a room and not a diagram -->
-	<rect class="mug-body" x="428" y="318" width="42" height="38" rx="7" />
-	<path class="mug-handle" d="M 470 328 C 488 328, 488 348, 470 348" />
+	<rect class="mug-body" x="456" y="318" width="42" height="38" rx="7" />
+	<path class="mug-handle" d="M 498 328 C 516 328, 516 348, 498 348" />
 
 	<!-- night tint over the whole scene; stars and moon shine above it -->
 	<rect class="night-tint" x="0" y="0" width="960" height="600" />
@@ -137,4 +146,69 @@
 		<text class="zzz-z" x="772" y="114" font-size="26">z</text>
 		<text class="zzz-z" x="800" y="74" font-size="34">z</text>
 	</g>
+
+	<!-- pokes: speech bubbles, drawn above the night tint so they stay readable -->
+	<g class="say fan-say">
+		<path class="say-tail" d="M 590 148 L 638 198 L 624 148 Z" />
+		<rect class="say-box" x="420" y="96" width="240" height="52" rx="14" />
+		<text class="say-text" x="540" y="122" text-anchor="middle" dominant-baseline="central"></text>
+	</g>
+
+	<g class="say gpu-say">
+		<path class="say-tail" d="M 754 251 L 768 283 L 782 251 Z" />
+		<rect class="say-box" x="740" y="194" width="216" height="58" rx="14" />
+		<text class="say-text" x="848" y="214" text-anchor="middle" dominant-baseline="central">{gpuTempLine}</text>
+		<text class="say-text" x="848" y="234" text-anchor="middle" dominant-baseline="central">thinking temperature.</text>
+	</g>
 </svg>
+
+<script>
+	// Pokes. The fan complains when clicked; the GPU glows warmer and shows
+	// its real temperature from public/stats.json (baked in at build time).
+	const svg = document.querySelector(".room-svg");
+
+	const fan = svg.querySelector(".fan");
+	const fanSay = svg.querySelector(".fan-say");
+	const fanSayText = fanSay.querySelector(".say-text");
+	const fanGrumbles = ["I'm not a toy.", "That is a fan, not a bell.", "Again and I stall."];
+	let fanGrumbleIndex = 0;
+	let fanTimer;
+
+	function pokeFan() {
+		fanSayText.textContent = fanGrumbles[fanGrumbleIndex % fanGrumbles.length];
+		fanGrumbleIndex += 1;
+		fanSay.classList.add("is-saying");
+		clearTimeout(fanTimer);
+		fanTimer = setTimeout(() => fanSay.classList.remove("is-saying"), 2600);
+	}
+
+	fan.addEventListener("click", pokeFan);
+	fan.addEventListener("keydown", (event) => {
+		if (event.key === "Enter" || event.key === " ") {
+			event.preventDefault();
+			pokeFan();
+		}
+	});
+
+	const gpu = svg.querySelector(".gpu");
+	const gpuSay = svg.querySelector(".gpu-say");
+	let gpuTimer;
+
+	function pokeGpu() {
+		gpu.classList.add("is-warm");
+		gpuSay.classList.add("is-saying");
+		clearTimeout(gpuTimer);
+		gpuTimer = setTimeout(() => {
+			gpu.classList.remove("is-warm");
+			gpuSay.classList.remove("is-saying");
+		}, 2600);
+	}
+
+	gpu.addEventListener("click", pokeGpu);
+	gpu.addEventListener("keydown", (event) => {
+		if (event.key === "Enter" || event.key === " ") {
+			event.preventDefault();
+			pokeGpu();
+		}
+	});
+</script>
