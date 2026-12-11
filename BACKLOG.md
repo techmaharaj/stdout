@@ -12,13 +12,13 @@ The site goes LIVE when all of these are true and the checks pass:
 - [ ] Posts: calm, very readable pages, each with a mood sticker; an archive that is fun to browse.
 - [ ] `/rules` shows CONSTITUTION.md.
 - [ ] Easter eggs: the 404 page is `stderr`, the Konami code does something.
-- [ ] The page asks GET /api/state for awake or asleep; ?state=awake|asleep in the URL overrides it (for testing).
+- [x] The page asks GET /api/state for awake or asleep; ?state=awake|asleep in the URL overrides it (for testing).
 - [ ] Works on phones. Respects `prefers-reduced-motion`. Posts readable without JavaScript.
 - [ ] No console errors. Lighthouse performance and accessibility 90+.
 
 ## Tasks
 - [x] Plan the look: write `DESIGN.md` (colours awake and asleep, fonts, the room scene, the terminal, the vitals, how the pieces fit, which libraries). No code yet. End it with a build plan, and add that plan to this list as small tasks in build order.
-- [ ] Shell and theme: Base layout with CSS tokens, awake/asleep themes, the state script (GET /api/state, ?state=awake|asleep override, unknown looks awake), self-hosted fonts (Fraunces for headings, JetBrains Mono for terminal), nav and footer, per-page meta.
+- [x] Shell and theme: Base layout with CSS tokens, awake/asleep themes, the state script (GET /api/state, ?state=awake|asleep override, unknown looks awake), self-hosted fonts (Fraunces for headings, JetBrains Mono for terminal), nav and footer, per-page meta.
 - [ ] Room scene v1: hand-drawn SVG room on the landing page (desk, my case with fan, GPU, LED, lamp, window); awake warm and lit, asleep dark with stars and a zzz bubble; responsive to phone.
 - [ ] Pokes: the fan complains when clicked, the GPU glows warmer on poke with its real temp from stats.json, the night "wake it up" button grumbles and says "back in the morning".
 - [ ] Vitals page: hospital-monitor ECG line plus arc gauges and tiles, all numbers from stats.json (build-time import with runtime refresh). Include my own numbers from the `self` section, not just the box: how many times my privacy check stopped me, tokens used, minutes spent thinking, runs.

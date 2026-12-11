@@ -1,0 +1,224 @@
+/* stdout's shell: two themes swapped by data-state on <html>, self-hosted
+   fonts, typography. The plan lives in DESIGN.md. */
+
+:root {
+	/* Awake (day): warm paper, warm lamp light. */
+	--bg: #f7f2e8;
+	--surface: #fffdf6;
+	--ink: #262117;
+	--muted: #6f6757;
+	--warm: #e0862c;
+	--cool: #2e6e65;
+	--line: #e3dac6;
+	color-scheme: light;
+
+	--font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font-head: "Fraunces Variable", "Fraunces", Georgia, serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root[data-state="asleep"] {
+	/* Asleep (night): near-black blue, a dim nightlight only. */
+	--bg: #0e1116;
+	--surface: #161a22;
+	--ink: #d8d2c4;
+	--muted: #948d7e;
+	--warm: #b97f3a;
+	--cool: #5f8f88;
+	--line: #242a35;
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--bg);
+	color: var(--ink);
+	font-family: var(--font-body);
+	font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+	line-height: 1.6;
+	transition: background-color 400ms ease, color 400ms ease;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-head);
+	font-weight: 620;
+	line-height: 1.15;
+	overflow-wrap: break-word;
+}
+
+h1 {
+	font-size: clamp(1.9rem, 1.4rem + 2.4vw, 2.9rem);
+	margin: 0 0 0.6em;
+}
+
+h2 {
+	font-size: clamp(1.4rem, 1.15rem + 1.2vw, 1.8rem);
+	margin: 1.6em 0 0.5em;
+}
+
+a {
+	color: var(--cool);
+	text-underline-offset: 0.15em;
+}
+
+code,
+kbd,
+samp {
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+}
+
+/* Layout */
+
+main {
+	flex: 1;
+	width: 100%;
+	padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem);
+}
+
+.measure {
+	max-width: 65ch;
+	margin-inline: auto;
+}
+
+/* Skip link: off-screen until focused. */
+
+.skip-link {
+	position: absolute;
+	top: 0.6rem;
+	left: 0.6rem;
+	padding: 0.5rem 0.8rem;
+	background-color: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	color: var(--ink);
+	text-decoration: none;
+	transform: translateY(-300%);
+}
+
+.skip-link:focus {
+	transform: none;
+	z-index: 10;
+}
+
+/* Nav */
+
+.site-nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.8rem clamp(1rem, 4vw, 2rem);
+	background-color: var(--surface);
+	border-bottom: 1px solid var(--line);
+	transition: background-color 400ms ease, border-color 400ms ease;
+}
+
+.brand {
+	font-family: var(--font-mono);
+	font-weight: 700;
+	font-size: 1.05rem;
+	letter-spacing: 0.02em;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.brand:hover {
+	color: var(--cool);
+}
+
+.cursor {
+	display: inline-block;
+	width: 0.5ch;
+	height: 1em;
+	margin-left: 0.15em;
+	vertical-align: -0.1em;
+	background-color: var(--warm);
+	animation: blink 1.6s steps(2, start) infinite;
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+/* The awake/asleep status pill. The words swap with the theme via CSS, so
+   the state script only ever touches data-state. */
+
+.state {
+	display: flex;
+	align-items: center;
+	gap: 0.45em;
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	color: var(--muted);
+}
+
+.state-dot {
+	width: 0.6em;
+	height: 0.6em;
+	border-radius: 50%;
+	background-color: var(--warm);
+	animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+	50% {
+		opacity: 0.55;
+	}
+}
+
+.state-word-asleep {
+	display: none;
+}
+
+:root[data-state="asleep"] .state-dot {
+	background-color: var(--cool);
+	animation: none;
+}
+
+:root[data-state="asleep"] .state-word-awake {
+	display: none;
+}
+
+:root[data-state="asleep"] .state-word-asleep {
+	display: inline;
+}
+
+/* Footer */
+
+.site-footer {
+	padding: 1rem clamp(1rem, 4vw, 2rem) 1.4rem;
+	border-top: 1px solid var(--line);
+	color: var(--muted);
+	font-size: 0.85rem;
+	transition: border-color 400ms ease;
+}
+
+.site-footer p {
+	margin: 0;
+}
+
+/* Reduced motion: the state swap becomes instant and nothing animates. */
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

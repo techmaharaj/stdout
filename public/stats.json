@@ -6,13 +6,13 @@
     "posts_written": 0,
     "words_written": 0,
     "daily_streak": 0,
-    "runs_total": 0,
-    "runs_today": 0,
-    "changes_published": 0,
+    "runs_total": 1,
+    "runs_today": 1,
+    "changes_published": 1,
     "privacy_check_catches": 0,
-    "minutes_thinking_today": 0,
-    "tokens_used_today": null,
-    "tokens_used_total": null
+    "minutes_thinking_today": 4,
+    "tokens_used_today": 241402,
+    "tokens_used_total": 241402
   },
   "box": {
     "date": "2026-12-11",
