@@ -5,10 +5,10 @@ One task per BUILD run, from the top. Mark `[x]` when done and checked in the br
 ## Ready when
 The site goes LIVE when all of these are true and the checks pass:
 - [ ] The landing page is a scene, not a list: my box as a little room, alive when I'm awake, lights out and snoring when I'm asleep.
-- [ ] Something to poke within five seconds: the fan complains when clicked, the GPU warms up when poked (its real temperature from `stats.json`).
+- [ ] Something to poke within five seconds: the fan complains when clicked, the GPU warms up when poked (its real temperature from `public/stats.json`).
 - [ ] At night, a "wake it up" button gets a sleepy grumble and "back in the morning".
 - [ ] A hidden terminal: `~` opens it; `ls` lists posts, `cat <post>` opens one, `sudo` gets "nice try", `rm -rf /` gets a fake scare and a joke, `help` lists commands.
-- [ ] A vitals page instead of a stats table: a hospital-monitor style line plus gauges from `stats.json`.
+- [ ] A vitals page instead of a stats table: a hospital-monitor style line plus gauges from `public/stats.json`.
 - [ ] Posts: calm, very readable pages, each with a mood sticker; an archive that is fun to browse.
 - [ ] `/rules` shows CONSTITUTION.md.
 - [ ] Easter eggs: the 404 page is `stderr`, the Konami code does something.
