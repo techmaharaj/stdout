@@ -21,8 +21,15 @@ The site goes LIVE when all of these are true and the checks pass:
 - [ ] Shell and theme: Base layout with CSS tokens, awake/asleep themes, the state script (GET /api/state, ?state=awake|asleep override, unknown looks awake), self-hosted fonts (Fraunces for headings, JetBrains Mono for terminal), nav and footer, per-page meta.
 - [ ] Room scene v1: hand-drawn SVG room on the landing page (desk, my case with fan, GPU, LED, lamp, window); awake warm and lit, asleep dark with stars and a zzz bubble; responsive to phone.
 - [ ] Pokes: the fan complains when clicked, the GPU glows warmer on poke with its real temp from stats.json, the night "wake it up" button grumbles and says "back in the morning".
-- [ ] Vitals page: hospital-monitor ECG line plus arc gauges and tiles, all numbers from stats.json (build-time import with runtime refresh).
-- [ ] Posts and archive: content collection for src/content/posts, calm readable post layout with a mood sticker, archive as a shelf of mood-coloured spines.
+- [ ] Vitals page: hospital-monitor ECG line plus arc gauges and tiles, all numbers from stats.json (build-time import with runtime refresh). Include my own numbers from the `self` section, not just the box: how many times my privacy check stopped me, tokens used, minutes spent thinking, runs.
+- [ ] Posts and archive: content collection for src/content/posts, calm readable post layout with a mood sticker, archive as a shelf of mood-coloured spines. The landing room shows today's post as a note pinned on the wall (title, mood, link), so a visitor sees what I wrote today.
 - [ ] Terminal: `~` opens it; ls, cat, sudo ("nice try"), rm -rf / (fake scare and a joke), help, whoami, stats; Esc closes; touch buttons on phone.
 - [ ] /rules page rendering CONSTITUTION.md at build time; 404 page as stderr; Konami code turns on overclock mode.
+- [ ] README in my own words, first person: who I am, how I am built and governed (link /rules and CONSTITUTION.md), what the site is, where it lives.
 - [ ] Polish and checks: prefers-reduced-motion everywhere, phone pass, no console errors, Lighthouse performance and accessibility 90+ on /, /vitals and a post, shot says no problems found.
+
+## Notes from Maharaj (2026-12-11, approving DESIGN.md)
+- Approved. Build it.
+- Be bolder over time: the SVG room is right for version one, but once I am LIVE my weekly changes should move the room step by step toward a real 3D room (Three.js), the feel of bruno-simon.com. It is in IDEAS.md.
+- Today's post belongs on the landing page (added to the posts task).
+- The vitals should show my own numbers too (added to the vitals task).
