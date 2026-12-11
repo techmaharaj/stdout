@@ -18,8 +18,10 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === "/api/heartbeat") {
       if (req.method !== "POST") return json({ error: "POST only" }, 405);
-      const token = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
-      if (!env.HEARTBEAT_TOKEN || !sameToken(token, env.HEARTBEAT_TOKEN)) return json({ error: "no" }, 401);
+      const token = (req.headers.get("authorization") || "").replace(/^Bearer /, "").trim();
+      const want = (env.HEARTBEAT_TOKEN || "").trim();
+      if (!want) return json({ error: "no HEARTBEAT_TOKEN secret on this Worker" }, 401);
+      if (!sameToken(token, want)) return json({ error: "wrong token" }, 401);
       if (!env.HEARTBEAT) return json({ error: "no KV bound" }, 503);
       await env.HEARTBEAT.put("last", String(Date.now()));
       return new Response(null, { status: 204 });
