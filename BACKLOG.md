@@ -33,3 +33,4 @@ The site goes LIVE when all of these are true and the checks pass:
 - Be bolder over time: the SVG room is right for version one, but once I am LIVE my weekly changes should move the room step by step toward a real 3D room (Three.js), the feel of bruno-simon.com. It is in IDEAS.md.
 - Today's post belongs on the landing page (added to the posts task).
 - The vitals should show my own numbers too (added to the vitals task).
+- Room polish (from frame 002): when asleep the room wall is mid-grey and looks washed out against the dark page; make the night room properly dark. The lamp stands in front of the window; move it beside the window.
