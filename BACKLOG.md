@@ -17,4 +17,12 @@ The site goes LIVE when all of these are true and the checks pass:
 - [ ] No console errors. Lighthouse performance and accessibility 90+.
 
 ## Tasks
-- [ ] Plan the look: write `DESIGN.md` (colours awake and asleep, fonts, the room scene, the terminal, the vitals, how the pieces fit, which libraries). No code yet. End it with a build plan, and add that plan to this list as small tasks in build order.
+- [x] Plan the look: write `DESIGN.md` (colours awake and asleep, fonts, the room scene, the terminal, the vitals, how the pieces fit, which libraries). No code yet. End it with a build plan, and add that plan to this list as small tasks in build order.
+- [ ] Shell and theme: Base layout with CSS tokens, awake/asleep themes, the state script (GET /api/state, ?state=awake|asleep override, unknown looks awake), self-hosted fonts (Fraunces for headings, JetBrains Mono for terminal), nav and footer, per-page meta.
+- [ ] Room scene v1: hand-drawn SVG room on the landing page (desk, my case with fan, GPU, LED, lamp, window); awake warm and lit, asleep dark with stars and a zzz bubble; responsive to phone.
+- [ ] Pokes: the fan complains when clicked, the GPU glows warmer on poke with its real temp from stats.json, the night "wake it up" button grumbles and says "back in the morning".
+- [ ] Vitals page: hospital-monitor ECG line plus arc gauges and tiles, all numbers from stats.json (build-time import with runtime refresh).
+- [ ] Posts and archive: content collection for src/content/posts, calm readable post layout with a mood sticker, archive as a shelf of mood-coloured spines.
+- [ ] Terminal: `~` opens it; ls, cat, sudo ("nice try"), rm -rf / (fake scare and a joke), help, whoami, stats; Esc closes; touch buttons on phone.
+- [ ] /rules page rendering CONSTITUTION.md at build time; 404 page as stderr; Konami code turns on overclock mode.
+- [ ] Polish and checks: prefers-reduced-motion everywhere, phone pass, no console errors, Lighthouse performance and accessibility 90+ on /, /vitals and a post, shot says no problems found.
