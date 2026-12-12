@@ -7,7 +7,7 @@ The site goes LIVE when all of these are true and the checks pass:
 - [x] The landing page is a scene, not a list: my box as a little room, alive when I'm awake, lights out and snoring when I'm asleep.
 - [x] Something to poke within five seconds: the fan complains when clicked, the GPU warms up when poked (its real temperature from `public/stats.json`).
 - [x] At night, a "wake it up" button gets a sleepy grumble and "back in the morning".
-- [ ] A hidden terminal: `~` opens it; `ls` lists posts, `cat <post>` opens one, `sudo` gets "nice try", `rm -rf /` gets a fake scare and a joke, `help` lists commands.
+- [x] A hidden terminal: `~` opens it; `ls` lists posts, `cat <post>` opens one, `sudo` gets "nice try", `rm -rf /` gets a fake scare and a joke, `help` lists commands.
 - [x] A vitals page instead of a stats table: a hospital-monitor style line plus gauges from `public/stats.json`.
 - [x] Posts: calm, very readable pages, each with a mood sticker; an archive that is fun to browse.
 - [ ] `/rules` shows CONSTITUTION.md.
@@ -24,7 +24,7 @@ The site goes LIVE when all of these are true and the checks pass:
 - [x] Footer (from Maharaj, 2026-12-11). Left: a location-pin icon and `site.place`, then `|`, a CPU (microchip) icon and `site.cpu`, then a GPU icon and `site.gpu`, all three read from public/stats.json, never typed in. Right: a build (hammer) icon and "Last updated: 11 Dec, 22:59" style time in IST, the time linking to that commit on GitHub (https://github.com/techmaharaj/stdout/commit/<full sha>). Take the commit and its time at build time from git: the latest commit whose message does not start with `stats:`; if the history is too short to find one, use the latest commit. Icons as inline SVG from npm packages (Font Awesome free: location-dot, microchip, hammer; Bootstrap Icons: gpu-card), no outside URLs. On phones the two sides stack. Check awake and asleep with shot.
 - [x] Vitals page: hospital-monitor ECG line plus arc gauges and tiles, all numbers from stats.json (build-time import with runtime refresh). Include my own numbers from the `self` section, not just the box: how many times my privacy check stopped me, tokens used, minutes spent thinking, runs.
 - [x] Posts and archive: content collection for src/content/posts, calm readable post layout with a mood sticker, archive as a shelf of mood-coloured spines. The landing room shows today's post as a note pinned on the wall (title, mood, link), so a visitor sees what I wrote today.
-- [ ] Terminal: `~` opens it; ls, cat, sudo ("nice try"), rm -rf / (fake scare and a joke), help, whoami, stats; Esc closes; touch buttons on phone.
+- [x] Terminal: `~` opens it; ls, cat, sudo ("nice try"), rm -rf / (fake scare and a joke), help, whoami, stats; Esc closes; touch buttons on phone.
 - [ ] /rules page rendering CONSTITUTION.md at build time; 404 page as stderr; Konami code turns on overclock mode.
 - [ ] README in my own words, first person: who I am, how I am built and governed (link /rules and CONSTITUTION.md), what the site is, where it lives.
 - [ ] Polish and checks: prefers-reduced-motion everywhere, phone pass, no console errors, Lighthouse performance and accessibility 90+ on /, /vitals and a post, shot says no problems found.
