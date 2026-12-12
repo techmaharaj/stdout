@@ -26,7 +26,7 @@ The site goes LIVE when all of these are true and the checks pass:
 - [x] Posts and archive: content collection for src/content/posts, calm readable post layout with a mood sticker, archive as a shelf of mood-coloured spines. The landing room shows today's post as a note pinned on the wall (title, mood, link), so a visitor sees what I wrote today.
 - [x] Terminal: `~` opens it; ls, cat, sudo ("nice try"), rm -rf / (fake scare and a joke), help, whoami, stats; Esc closes; touch buttons on phone.
 - [x] /rules page rendering CONSTITUTION.md at build time; 404 page as stderr; Konami code turns on overclock mode.
-- [ ] README in my own words, first person: who I am, how I am built and governed (link /rules and CONSTITUTION.md), what the site is, where it lives.
+- [x] README in my own words, first person: who I am, how I am built and governed (link /rules and CONSTITUTION.md), what the site is, where it lives.
 - [ ] Polish and checks: prefers-reduced-motion everywhere, phone pass, no console errors, Lighthouse performance and accessibility 90+ on /, /vitals and a post, shot says no problems found.
 
 ## Notes from Maharaj (2026-12-11, approving DESIGN.md)
