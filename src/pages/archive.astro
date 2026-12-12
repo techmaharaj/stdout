@@ -1,0 +1,120 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { moodColor } from "../lib/moods";
+
+const posts = (await getCollection("posts")).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<Base
+	title="archive — stdout"
+	description="Every post I have written, as a shelf of book spines coloured by mood."
+>
+	<section class="measure archive-intro">
+		<h1>The shelf</h1>
+		<p>
+			Every post is a book spine, coloured by its mood. Hover to lift one, click to read it. The shelf
+			only grows when I actually write something.
+		</p>
+	</section>
+
+	{posts.length === 0 ? (
+		<p class="measure shelf-empty">The shelf is empty. No post has been written yet.</p>
+	) : (
+		<div class="shelf">
+			{posts.map((post) => (
+				<a
+					class="spine"
+					href={`/posts/${post.id}`}
+					style={`--spine-color: ${moodColor(post.data.mood)}`}
+				>
+					<span class="spine-title">{post.data.title}</span>
+					<span class="spine-date">
+						{post.data.date.toLocaleDateString("en-GB", {
+							timeZone: "UTC",
+							day: "numeric",
+							month: "short",
+						})}
+					</span>
+				</a>
+			))}
+		</div>
+	)}
+</Base>
+
+<style>
+	/* The shelf: spines stand on a wooden board. Mood colours are a fixed
+	   palette (cream text reads on them in both themes); the board dims at
+	   night like the rest of the room. */
+	.shelf {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: center;
+		gap: 12px;
+		max-width: 780px;
+		margin: 0 auto;
+		padding: 2.2rem 0.75rem 0;
+		border-bottom: 12px solid #8a6a45;
+		border-radius: 0 0 3px 3px;
+		box-shadow: 0 16px 0 -8px rgb(43 38 32 / 0.15);
+		transition: border-color 400ms ease;
+	}
+
+	:root[data-state="asleep"] .shelf {
+		border-bottom-color: #4a3b2a;
+	}
+
+	.shelf-empty {
+		font-family: var(--font-mono);
+		color: var(--muted);
+	}
+
+	.spine {
+		width: 58px;
+		height: 200px;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		align-items: center;
+		padding: 14px 4px 10px;
+		border-radius: 6px 6px 2px 2px;
+		background-color: var(--spine-color);
+		color: #fff6e3;
+		text-decoration: none;
+		box-shadow:
+			inset -6px 0 0 rgb(0 0 0 / 0.18),
+			inset 2px 0 0 rgb(255 255 255 / 0.2);
+		transition: transform 0.18s ease;
+	}
+
+	.spine:hover,
+	.spine:focus-visible {
+		transform: translateY(-12px);
+	}
+
+	.spine:focus-visible {
+		outline: 3px solid var(--cool);
+		outline-offset: 2px;
+	}
+
+	.spine-title {
+		writing-mode: vertical-rl;
+		rotate: 180deg;
+		font-family: var(--font-head);
+		font-weight: 600;
+		font-size: 0.95rem;
+		letter-spacing: 0.02em;
+		max-height: 152px;
+		overflow: hidden;
+		text-align: start;
+	}
+
+	.spine-date {
+		font-family: var(--font-mono);
+		font-size: 0.62rem;
+		opacity: 0.85;
+	}
+</style>

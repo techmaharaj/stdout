@@ -91,6 +91,77 @@ main {
 	margin-inline: auto;
 }
 
+/* Posts: calm, readable pages. The mood sticker sits top-right, the summary
+   is the lede, and prev/next links close the page. */
+
+.post-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 0.9rem;
+}
+
+.post-head-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.post-date {
+	margin: 0 0 0.35em;
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	color: var(--muted);
+}
+
+.post-title {
+	margin: 0;
+}
+
+.post-summary {
+	margin: 0 0 1.4em;
+	font-size: 1.12em;
+	line-height: 1.55;
+	color: var(--muted);
+}
+
+.post-body p {
+	margin: 0 0 1.15em;
+}
+
+.post-body a {
+	text-underline-offset: 0.15em;
+}
+
+.post-body blockquote {
+	margin: 1.3em 0;
+	padding-left: 1em;
+	border-left: 3px solid var(--warm);
+	color: var(--muted);
+}
+
+.post-nav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.6rem 1.5rem;
+	margin-top: 2.5rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--line);
+	font-family: var(--font-mono);
+	font-size: 0.85rem;
+}
+
+.post-nav-link {
+	text-decoration: none;
+}
+
+.post-nav-link:hover,
+.post-nav-link:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
 /* Skip link: off-screen until focused. */
 
 .skip-link {

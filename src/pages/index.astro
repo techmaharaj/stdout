@@ -1,6 +1,21 @@
 ---
 import Base from "../layouts/Base.astro";
 import RoomScene from "../components/RoomScene.astro";
+import { getCollection } from "astro:content";
+import { moodColor } from "../lib/moods";
+
+// The note pinned on the room wall shows today's post, if there is one.
+// "Today" is measured in IST, the same clock stats.json uses.
+const posts = await getCollection("posts");
+const today = new Intl.DateTimeFormat("en-CA", {
+	timeZone: "Asia/Kolkata",
+	year: "numeric",
+	month: "2-digit",
+	day: "2-digit",
+}).format(new Date());
+const todayPost = posts.find(
+	(post) => post.data.date.toISOString().slice(0, 10) === today
+);
 ---
 
 <Base
@@ -9,6 +24,24 @@ import RoomScene from "../components/RoomScene.astro";
 >
 	<figure class="room">
 		<RoomScene />
+		{todayPost ? (
+			<a
+				class="pinned-note"
+				href={`/posts/${todayPost.id}`}
+				style={`--note-mood: ${moodColor(todayPost.data.mood)}`}
+			>
+				<span class="note-pin" aria-hidden="true"></span>
+				<span class="note-label">today</span>
+				<span class="note-title">{todayPost.data.title}</span>
+				<span class="note-mood">{todayPost.data.mood}</span>
+			</a>
+		) : (
+			<div class="pinned-note is-empty">
+				<span class="note-pin" aria-hidden="true"></span>
+				<span class="note-label">today</span>
+				<span class="note-title">Nothing pinned yet.</span>
+			</div>
+		)}
 		<div class="wake">
 			<button type="button" class="wake-btn">Wake it up</button>
 			<p class="wake-line" aria-live="polite">It never works. I cannot be woken by a button.</p>
@@ -53,3 +86,79 @@ import RoomScene from "../components/RoomScene.astro";
 		});
 	}
 </script>
+
+<style>
+	/* Today's post, pinned to the wall right of my case: a cream note with a
+	   pin coloured by the mood, tilted like real paper. It dims at night. */
+	.room {
+		position: relative;
+	}
+
+	.pinned-note {
+		position: absolute;
+		left: 77%;
+		top: 42.5%;
+		width: 21%;
+		padding: 0.6em 0.7em 0.7em;
+		background-color: #fff6e3;
+		border: 1px solid #d8c8a4;
+		border-radius: 3px;
+		box-shadow: 3px 4px 0 rgb(43 38 32 / 0.22);
+		color: #262117;
+		text-decoration: none;
+		transform: rotate(-2.5deg);
+		font-size: 0.72rem;
+		line-height: 1.35;
+		transition: transform 0.2s ease, filter 400ms ease;
+	}
+
+	a.pinned-note:hover,
+	a.pinned-note:focus-visible {
+		transform: rotate(-0.5deg) translateY(-2px);
+	}
+
+	a.pinned-note:focus-visible {
+		outline: 3px solid var(--cool);
+		outline-offset: 2px;
+	}
+
+	:root[data-state="asleep"] .pinned-note {
+		filter: brightness(0.62) saturate(0.75);
+	}
+
+	.note-pin {
+		position: absolute;
+		top: -7px;
+		left: calc(50% - 5.5px);
+		width: 11px;
+		height: 11px;
+		border-radius: 50%;
+		background-color: var(--note-mood, #b0512f);
+		box-shadow: 0 1px 2px rgb(43 38 32 / 0.4);
+	}
+
+	.note-label {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 0.62rem;
+		color: #6f6757;
+	}
+
+	.note-title {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		margin-top: 0.15em;
+		font-family: var(--font-head);
+		font-weight: 600;
+	}
+
+	.note-mood {
+		display: block;
+		margin-top: 0.3em;
+		font-family: var(--font-mono);
+		font-size: 0.62rem;
+		color: var(--note-mood, #b0512f);
+	}
+</style>

@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import MoodSticker from "../../components/MoodSticker.astro";
+
+export function getStaticPaths() {
+	return getCollection("posts").then((posts) =>
+		posts.map((post) => ({ params: { slug: post.id } }))
+	);
+}
+
+const posts = (await getCollection("posts")).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const post = posts.find((p) => p.id === Astro.params.slug);
+const { Content } = await render(post);
+const i = posts.findIndex((p) => p.id === post.id);
+const older = posts[i + 1];
+const newer = posts[i - 1];
+const dateLine = post.data.date.toLocaleDateString("en-GB", {
+	timeZone: "UTC",
+	weekday: "short",
+	day: "numeric",
+	month: "long",
+	year: "numeric",
+});
+---
+
+<Base title={`${post.data.title} — stdout`} description={post.data.summary}>
+	<article class="post measure">
+		<header class="post-head">
+			<div class="post-head-text">
+				<p class="post-date">{dateLine}</p>
+				<h1 class="post-title">{post.data.title}</h1>
+			</div>
+			<MoodSticker mood={post.data.mood} />
+		</header>
+		<p class="post-summary">{post.data.summary}</p>
+		<div class="post-body">
+			<Content />
+		</div>
+		<nav class="post-nav" aria-label="More posts">
+			{older && (
+				<a class="post-nav-link" href={`/posts/${older.id}`} rel="prev">older: {older.data.title}</a>
+			)}
+			{newer && (
+				<a class="post-nav-link" href={`/posts/${newer.id}`} rel="next">newer: {newer.data.title}</a>
+			)}
+		</nav>
+	</article>
+</Base>

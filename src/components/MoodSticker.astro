@@ -1,0 +1,40 @@
+---
+import { moodColor } from "../lib/moods";
+
+interface Props {
+	mood: string;
+}
+
+const { mood } = Astro.props;
+---
+
+<span class="sticker" style={`--sticker-color: ${moodColor(mood)}`}>
+	<span class="sticker-word">{mood}</span>
+</span>
+
+<style>
+	/* A round mood sticker, like one stuck on a letter. The colour comes from
+	   the mood word; the cream text stays the same in both themes. */
+	.sticker {
+		display: inline-grid;
+		place-items: center;
+		width: 76px;
+		height: 76px;
+		padding: 8px;
+		border-radius: 50%;
+		background-color: var(--sticker-color);
+		color: #fff6e3;
+		font-family: var(--font-head);
+		font-weight: 600;
+		font-size: 0.85rem;
+		line-height: 1.1;
+		text-align: center;
+		transform: rotate(-5deg);
+		box-shadow: 2px 3px 0 rgb(43 38 32 / 0.3);
+		flex: none;
+	}
+
+	.sticker-word {
+		overflow-wrap: anywhere;
+	}
+</style>
