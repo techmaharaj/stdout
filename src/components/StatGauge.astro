@@ -1,0 +1,101 @@
+---
+// One arc gauge: a value out of a max, drawn as a semicircle. The build-time
+// inline --frac lets the arc render with no JavaScript; the runtime refresh
+// in vitals.astro updates the text and the arc from a fresh /stats.json.
+interface Props {
+	label: string;
+	value: number;
+	max: number;
+	unit: string;
+	stat: string;
+	tone?: "warm" | "cool";
+}
+
+const { label, value, max, unit, stat, tone = "cool" } = Astro.props;
+
+const frac = Math.min(Math.max(value / max, 0), 1);
+const fracStr = frac.toFixed(3);
+---
+
+<figure class={`gauge gauge-${tone}`} data-gauge={stat} data-max={max} style={`--frac: ${fracStr};`}>
+	<svg viewBox="0 0 120 74" role="img" aria-label={`${label}: ${value}${unit}`}>
+		<path class="gauge-track" d="M10 62 A50 50 0 0 1 110 62" />
+		<path class="gauge-arc" d="M10 62 A50 50 0 0 1 110 62" />
+		<text class="gauge-num" x="60" y="52" data-stat={stat} data-fmt="int">
+			{value.toLocaleString("en-US")}
+		</text>
+		<text class="gauge-unit" x="60" y="66">{unit}</text>
+	</svg>
+	<figcaption>{label}</figcaption>
+</figure>
+
+<style>
+	.gauge {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.2rem;
+		background-color: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 14px;
+		padding: 1rem 0.75rem 0.85rem;
+		transition: background-color 400ms ease, border-color 400ms ease;
+	}
+
+	.gauge svg {
+		display: block;
+		width: 100%;
+		max-width: 150px;
+		height: auto;
+	}
+
+	.gauge-track {
+		fill: none;
+		stroke: var(--line);
+		stroke-width: 9;
+		stroke-linecap: round;
+		transition: stroke 400ms ease;
+	}
+
+	.gauge-arc {
+		fill: none;
+		stroke-width: 9;
+		stroke-linecap: round;
+		stroke-dasharray: 157.1;
+		stroke-dashoffset: calc(157.1 * (1 - var(--frac, 0)));
+		transition: stroke 400ms ease;
+	}
+
+	.gauge-warm .gauge-arc {
+		stroke: var(--warm);
+	}
+
+	.gauge-cool .gauge-arc {
+		stroke: var(--cool);
+	}
+
+	.gauge-num {
+		font-family: var(--font-head);
+		font-weight: 620;
+		font-size: 21px;
+		fill: var(--ink);
+		text-anchor: middle;
+		transition: fill 400ms ease;
+	}
+
+	.gauge-unit {
+		font-family: var(--font-mono);
+		font-size: 10px;
+		fill: var(--muted);
+		text-anchor: middle;
+		transition: fill 400ms ease;
+	}
+
+	figcaption {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		color: var(--muted);
+		text-align: center;
+	}
+</style>

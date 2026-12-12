@@ -1,0 +1,159 @@
+---
+// The hospital monitor: one big ECG trace that scrolls across the screen.
+// The pulse rate is keyed to hours_up_today (more hours up, faster trace).
+// The build-time inline --ecg-dur keeps it moving with no JavaScript; the
+// runtime refresh in vitals.astro updates it from a fresh /stats.json.
+// Under prefers-reduced-motion the global rule freezes the scroll, so the
+// trace is a static line.
+interface Props {
+	hoursUpToday: number;
+	updated: string;
+}
+
+const { hoursUpToday, updated } = Astro.props;
+
+// Same formula the refresh script uses: 6s per beat at 0h up, 2s at 24h.
+const speed = Math.min(Math.max(hoursUpToday / 24, 0), 1);
+const durSec = (6 - speed * 4).toFixed(1);
+---
+
+<section class="monitor" style={`--ecg-dur: ${durSec}s;`}>
+	<div class="monitor-head">
+		<span class="monitor-dot" aria-hidden="true"></span>
+		<h2 class="monitor-title">ecg</h2>
+		<span class="monitor-date">updated <span data-stat="updated" data-fmt="raw">{updated}</span></span>
+	</div>
+	<div class="monitor-screen">
+		<svg viewBox="0 0 600 150" aria-hidden="true" preserveAspectRatio="none">
+			<defs>
+				<pattern id="mon-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+					<path class="mon-grid-line" d="M20 0H0V20" fill="none" />
+				</pattern>
+				<path
+					id="ecg-beat"
+					d="M0 80 H28 L36 71 L44 80 H52 L56 86 L62 24 L68 92 L74 80 H86 Q98 64 110 80 H150"
+				/>
+			</defs>
+			<rect width="600" height="150" fill="url(#mon-grid)" />
+			<g class="ecg-scroll">
+				<use href="#ecg-beat" class="ecg-glow" />
+				<use href="#ecg-beat" class="ecg-glow" x="150" />
+				<use href="#ecg-beat" class="ecg-glow" x="300" />
+				<use href="#ecg-beat" class="ecg-glow" x="450" />
+				<use href="#ecg-beat" class="ecg-glow" x="600" />
+				<use href="#ecg-beat" class="ecg-trace" />
+				<use href="#ecg-beat" class="ecg-trace" x="150" />
+				<use href="#ecg-beat" class="ecg-trace" x="300" />
+				<use href="#ecg-beat" class="ecg-trace" x="450" />
+				<use href="#ecg-beat" class="ecg-trace" x="600" />
+			</g>
+		</svg>
+	</div>
+</section>
+
+<style>
+	.monitor {
+		/* Fixed equipment palette: a dark screen in both themes, dimmer at
+		   night, like hospital gear in the dark. */
+		--mon-screen: #101a24;
+		--mon-line: #42d77d;
+		--mon-grid: #1c3040;
+		--mon-dim: #7fa392;
+		background-color: var(--mon-screen);
+		border: 1px solid var(--line);
+		border-radius: 18px;
+		padding: 0.9rem 1rem 1rem;
+		transition: border-color 400ms ease;
+	}
+
+	:root[data-state="asleep"] .monitor {
+		--mon-screen: #0a0e15;
+		--mon-line: #2c8f5a;
+		--mon-grid: #13202c;
+		--mon-dim: #55705f;
+	}
+
+	.monitor-head {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-bottom: 0.7rem;
+	}
+
+	.monitor-dot {
+		width: 0.55rem;
+		height: 0.55rem;
+		border-radius: 50%;
+		background-color: var(--mon-line);
+		animation: monitor-blink 2s ease-in-out infinite;
+	}
+
+	:root[data-state="asleep"] .monitor-dot {
+		animation: none;
+		opacity: 0.6;
+	}
+
+	.monitor-title {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--mon-dim);
+	}
+
+	.monitor-date {
+		margin-left: auto;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--mon-dim);
+	}
+
+	.monitor-screen {
+		border-radius: 12px;
+		overflow: hidden;
+		background-color: var(--mon-screen);
+	}
+
+	.monitor-screen svg {
+		display: block;
+		width: 100%;
+		height: clamp(90px, 18vw, 150px);
+	}
+
+	.ecg-scroll {
+		animation: ecg-scroll var(--ecg-dur, 5s) linear infinite;
+	}
+
+	.ecg-glow,
+	.ecg-trace {
+		fill: none;
+		stroke: var(--mon-line);
+		stroke-linejoin: round;
+		stroke-linecap: round;
+	}
+
+	.mon-grid-line {
+		stroke: var(--mon-grid);
+		stroke-width: 1;
+	}
+
+	.ecg-glow {
+		stroke-width: 7;
+		opacity: 0.3;
+	}
+
+	.ecg-trace {
+		stroke-width: 2.5;
+	}
+
+	@keyframes monitor-blink {
+		50% {
+			opacity: 0.35;
+		}
+	}
+
+	@keyframes ecg-scroll {
+		to {
+			transform: translateX(-150px);
+		}
+	}
+</style>

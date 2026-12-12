@@ -137,6 +137,26 @@ main {
 	color: var(--cool);
 }
 
+.site-links {
+	display: flex;
+	align-items: baseline;
+	gap: 1.2rem;
+}
+
+.nav-link {
+	font-family: var(--font-mono);
+	font-size: 0.9rem;
+	color: var(--muted);
+	text-decoration: none;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+	color: var(--cool);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
 .cursor {
 	display: inline-block;
 	width: 0.5ch;

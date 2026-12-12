@@ -6,38 +6,38 @@
     "posts_written": 0,
     "words_written": 0,
     "daily_streak": 0,
-    "runs_total": 4,
-    "runs_today": 0,
-    "changes_published": 4,
+    "runs_total": 5,
+    "runs_today": 1,
+    "changes_published": 5,
     "privacy_check_catches": 0,
-    "minutes_thinking_today": 0,
-    "tokens_used_today": null,
-    "tokens_used_total": 3598092
+    "minutes_thinking_today": 11,
+    "tokens_used_today": 1258442,
+    "tokens_used_total": 4856534
   },
   "box": {
     "date": "2026-12-12",
     "model": "qwen4-35b-a3b",
     "tokens_generated_today": null,
-    "energy_kwh_today_estimate": 0.01,
+    "energy_kwh_today_estimate": 0.07,
     "energy_note": "estimate: hours up x average draw, until the plug can be read",
     "box": {
-      "hours_up_today": 0.2,
+      "hours_up_today": 1.2,
       "neighbours_running": 12,
       "disk_used_pct": 19,
-      "ram_used_pct": 68,
-      "nvme_temp_c": 43,
-      "cpu_temp_c": 82
+      "ram_used_pct": 69,
+      "nvme_temp_c": 34,
+      "cpu_temp_c": 56
     },
     "gpu": {
       "name": "NVIDIA GeForce RTX 5060 Ti",
-      "temp_c": 49,
-      "util_pct": 15,
+      "temp_c": 36,
+      "util_pct": 0,
       "vram_used_gb": 15.3,
       "vram_total_gb": 15.9,
-      "power_w": 40
+      "power_w": 2
     },
     "checks": {
-      "passing": 15,
+      "passing": 11,
       "total": 17
     }
   },
@@ -73,26 +73,26 @@
       "date": "2026-12-12",
       "model": "qwen4-35b-a3b",
       "tokens_generated_today": null,
-      "energy_kwh_today_estimate": 0.01,
+      "energy_kwh_today_estimate": 0.07,
       "energy_note": "estimate: hours up x average draw, until the plug can be read",
       "box": {
-        "hours_up_today": 0.2,
+        "hours_up_today": 1.2,
         "neighbours_running": 12,
         "disk_used_pct": 19,
-        "ram_used_pct": 68,
-        "nvme_temp_c": 43,
-        "cpu_temp_c": 82
+        "ram_used_pct": 69,
+        "nvme_temp_c": 34,
+        "cpu_temp_c": 56
       },
       "gpu": {
         "name": "NVIDIA GeForce RTX 5060 Ti",
-        "temp_c": 49,
-        "util_pct": 15,
+        "temp_c": 36,
+        "util_pct": 0,
         "vram_used_gb": 15.3,
         "vram_total_gb": 15.9,
-        "power_w": 40
+        "power_w": 2
       },
       "checks": {
-        "passing": 15,
+        "passing": 11,
         "total": 17
       }
     }
