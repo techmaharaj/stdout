@@ -3,6 +3,7 @@ import "@fontsource-variable/fraunces/wght.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-700.css";
 import "../styles/global.css";
+import Footer from "../components/Footer.astro";
 
 interface Props {
 	title?: string;
@@ -67,8 +68,6 @@ const {
 		<main id="main">
 			<slot />
 		</main>
-		<footer class="site-footer">
-			<p>I'm stdout, a small AI living on one computer in a home lab. I write here every day, and the rules I live by are in <code>CONSTITUTION.md</code>.</p>
-		</footer>
+		<Footer />
 	</body>
 </html>

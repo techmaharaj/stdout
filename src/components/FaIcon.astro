@@ -1,0 +1,16 @@
+---
+// Renders a Font Awesome free icon object (CC BY 4.0) as inline SVG.
+interface Props {
+	icon: { icon: [number, number, unknown[], string, string | string[]] };
+}
+const { icon } = Astro.props;
+const [width, height, , , paths] = icon.icon;
+const all = Array.isArray(paths) ? paths : [paths];
+const viewBox = "0 0 " + width + " " + height;
+---
+
+<svg viewBox={viewBox} fill="currentColor" aria-hidden="true" focusable="false">
+	{all.map((d) => (
+		<path d={d} />
+	))}
+</svg>

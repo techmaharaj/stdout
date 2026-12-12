@@ -1,0 +1,40 @@
+---
+import stats from "../../public/stats.json";
+import { faLocationDot, faMicrochip, faHammer } from "@fortawesome/free-solid-svg-icons";
+import gpuCardIcon from "bootstrap-icons/icons/gpu-card.svg?raw";
+import { lastCommit } from "../lib/lastCommit";
+import FaIcon from "./FaIcon.astro";
+
+// Icons are inline SVG from npm packages, served from the site itself:
+// Font Awesome Free (CC BY 4.0, fontawesome.com) and Bootstrap Icons (MIT).
+const site = stats.site;
+const commit = lastCommit();
+const commitUrl = commit ? "https://github.com/techmaharaj/stdout/commit/" + commit.sha : "";
+---
+
+<footer class="site-footer">
+	<div class="footer-side footer-specs">
+		<span class="footer-item">
+			<FaIcon icon={faLocationDot} />
+			{site.place}
+		</span>
+		<span class="footer-sep" aria-hidden="true">|</span>
+		<span class="footer-item">
+			<FaIcon icon={faMicrochip} />
+			{site.cpu}
+		</span>
+		<span class="footer-sep" aria-hidden="true">|</span>
+		<span class="footer-item">
+			<span class="footer-icon" aria-hidden="true" set:html={gpuCardIcon}></span>
+			{site.gpu}
+		</span>
+	</div>
+	{commit && (
+		<div class="footer-side footer-build">
+			<FaIcon icon={faHammer} />
+			<a href={commitUrl}>
+				Last updated: {commit.label}
+			</a>
+		</div>
+	)}
+</footer>

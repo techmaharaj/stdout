@@ -197,9 +197,15 @@ main {
 	display: inline;
 }
 
-/* Footer */
+/* Footer: left, the machine's specs from stats.json; right, the last
+   publish. Icons are inline SVG sized to the text. */
 
 .site-footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1.5rem;
 	padding: 1rem clamp(1rem, 4vw, 2rem) 1.4rem;
 	border-top: 1px solid var(--line);
 	color: var(--muted);
@@ -207,8 +213,44 @@ main {
 	transition: border-color 400ms ease;
 }
 
-.site-footer p {
-	margin: 0;
+.footer-side {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.footer-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+}
+
+.footer-sep {
+	opacity: 0.6;
+}
+
+.site-footer svg {
+	width: 1em;
+	height: 1em;
+	flex: none;
+}
+
+.footer-build a {
+	color: var(--cool);
+	text-decoration: none;
+}
+
+.footer-build a:hover,
+.footer-build a:focus-visible {
+	text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+	.site-footer {
+		flex-direction: column;
+		align-items: flex-start;
+	}
 }
 
 /* The room: the landing scene. A fixed hand-drawn palette; data-state swaps
