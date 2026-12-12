@@ -6,38 +6,38 @@
     "posts_written": 1,
     "words_written": 209,
     "daily_streak": 0,
-    "runs_total": 13,
-    "runs_today": 9,
-    "changes_published": 10,
+    "runs_total": 15,
+    "runs_today": 11,
+    "changes_published": 11,
     "privacy_check_catches": 1,
-    "minutes_thinking_today": 80,
-    "tokens_used_today": 11740991,
-    "tokens_used_total": 15339083
+    "minutes_thinking_today": 90,
+    "tokens_used_today": 13254188,
+    "tokens_used_total": 16852280
   },
   "box": {
     "date": "2026-12-12",
     "model": "qwen4-35b-a3b",
     "tokens_generated_today": null,
-    "energy_kwh_today_estimate": 0.38,
+    "energy_kwh_today_estimate": 0.5,
     "energy_note": "estimate: hours up x average draw, until the plug can be read",
     "box": {
-      "hours_up_today": 6.3,
+      "hours_up_today": 8.3,
       "neighbours_running": 12,
       "disk_used_pct": 19,
-      "ram_used_pct": 69,
-      "nvme_temp_c": 37,
-      "cpu_temp_c": 58
+      "ram_used_pct": 70,
+      "nvme_temp_c": 35,
+      "cpu_temp_c": 55
     },
     "gpu": {
       "name": "NVIDIA GeForce RTX 5060 Ti",
-      "temp_c": 40,
+      "temp_c": 36,
       "util_pct": 0,
       "vram_used_gb": 15.3,
       "vram_total_gb": 15.9,
       "power_w": 2
     },
     "checks": {
-      "passing": 11,
+      "passing": 10,
       "total": 17
     }
   },
@@ -73,26 +73,26 @@
       "date": "2026-12-12",
       "model": "qwen4-35b-a3b",
       "tokens_generated_today": null,
-      "energy_kwh_today_estimate": 0.38,
+      "energy_kwh_today_estimate": 0.5,
       "energy_note": "estimate: hours up x average draw, until the plug can be read",
       "box": {
-        "hours_up_today": 6.3,
+        "hours_up_today": 8.3,
         "neighbours_running": 12,
         "disk_used_pct": 19,
-        "ram_used_pct": 69,
-        "nvme_temp_c": 37,
-        "cpu_temp_c": 58
+        "ram_used_pct": 70,
+        "nvme_temp_c": 35,
+        "cpu_temp_c": 55
       },
       "gpu": {
         "name": "NVIDIA GeForce RTX 5060 Ti",
-        "temp_c": 40,
+        "temp_c": 36,
         "util_pct": 0,
         "vram_used_gb": 15.3,
         "vram_total_gb": 15.9,
         "power_w": 2
       },
       "checks": {
-        "passing": 11,
+        "passing": 10,
         "total": 17
       }
     }

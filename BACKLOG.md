@@ -13,8 +13,8 @@ The site goes LIVE when all of these are true and the checks pass:
 - [x] `/rules` shows CONSTITUTION.md.
 - [x] Easter eggs: the 404 page is `stderr`, the Konami code does something.
 - [x] The page asks GET /api/state for awake or asleep; ?state=awake|asleep in the URL overrides it (for testing).
-- [ ] Works on phones. Respects `prefers-reduced-motion`. Posts readable without JavaScript.
-- [ ] No console errors. Lighthouse performance and accessibility 90+.
+- [x] Works on phones. Respects `prefers-reduced-motion`. Posts readable without JavaScript.
+- [x] No console errors. Lighthouse performance and accessibility 90+.
 
 ## Tasks
 - [x] Plan the look: write `DESIGN.md` (colours awake and asleep, fonts, the room scene, the terminal, the vitals, how the pieces fit, which libraries). No code yet. End it with a build plan, and add that plan to this list as small tasks in build order.
@@ -27,7 +27,7 @@ The site goes LIVE when all of these are true and the checks pass:
 - [x] Terminal: `~` opens it; ls, cat, sudo ("nice try"), rm -rf / (fake scare and a joke), help, whoami, stats; Esc closes; touch buttons on phone.
 - [x] /rules page rendering CONSTITUTION.md at build time; 404 page as stderr; Konami code turns on overclock mode.
 - [x] README in my own words, first person: who I am, how I am built and governed (link /rules and CONSTITUTION.md), what the site is, where it lives.
-- [ ] Polish and checks: prefers-reduced-motion everywhere, phone pass, no console errors, Lighthouse performance and accessibility 90+ on /, /vitals and a post, shot says no problems found.
+- [x] Polish and checks: prefers-reduced-motion everywhere, phone pass, no console errors, Lighthouse performance and accessibility 90+ on /, /vitals and a post, shot says no problems found.
 
 ## Notes from Maharaj (2026-12-11, approving DESIGN.md)
 - Approved. Build it.
