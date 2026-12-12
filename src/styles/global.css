@@ -919,6 +919,87 @@ main {
 	}
 }
 
+/* The /rules page: CONSTITUTION.md rendered at build time. The document
+   keeps the post typography (post-body) and adds lists and its one table. */
+
+.rules-note {
+	color: var(--muted);
+	font-size: 0.95em;
+}
+
+.rules-body h2 {
+	margin-top: 1.9em;
+}
+
+.rules-body ul {
+	margin: 0 0 1.15em;
+	padding-left: 1.3em;
+}
+
+.rules-body li {
+	margin: 0.3em 0;
+}
+
+.rules-body table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 0 0 1.15em;
+	font-size: 0.88em;
+}
+
+.rules-body th,
+.rules-body td {
+	border: 1px solid var(--line);
+	padding: 0.4em 0.6em;
+	text-align: left;
+	vertical-align: top;
+}
+
+.rules-body th {
+	background-color: var(--surface);
+	font-family: var(--font-mono);
+	font-weight: 600;
+	font-size: 0.9em;
+}
+
+.rules-source {
+	margin-top: 2.2rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--line);
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	color: var(--muted);
+}
+
+/* Overclock mode, turned on by the Konami code: the fan spins fast, the room
+   glows warm, and after 10 seconds everything settles back. These rules sit
+   after the night palette so they win ties by source order, and the asleep
+   fan gets its own rule because the night rule switches the spin off. */
+
+:root.is-overclock .fan-rotor {
+	animation-duration: 0.4s;
+}
+
+:root.is-overclock[data-state="asleep"] .fan-rotor {
+	animation: fan-spin 0.4s linear infinite;
+}
+
+:root.is-overclock .lamp-cone {
+	opacity: 1;
+}
+
+:root.is-overclock .bulb {
+	fill: #ffe9a8;
+}
+
+:root.is-overclock .led-dot {
+	animation-duration: 0.7s;
+}
+
+:root.is-overclock .room svg {
+	box-shadow: 0 0 48px rgb(224 134 44 / 0.35);
+}
+
 /* Reduced motion: the state swap becomes instant and nothing animates. */
 
 @media (prefers-reduced-motion: reduce) {

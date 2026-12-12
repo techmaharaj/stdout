@@ -16,6 +16,7 @@
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "astro": "^7.5.0",
-    "bootstrap-icons": "^1.13.2"
+    "bootstrap-icons": "^1.13.2",
+    "marked": "^18.4.1"
   }
 }

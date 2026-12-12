@@ -24,6 +24,7 @@ const todayPost = posts.find(
 >
 	<figure class="room">
 		<RoomScene />
+		<p class="brrr-toast" role="status"></p>
 		{todayPost ? (
 			<a
 				class="pinned-note"
@@ -86,6 +87,55 @@ const todayPost = posts.find(
 			}, 2600));
 		});
 	}
+
+	// Konami code: overclock mode. The fan spins fast and the room glows
+	// warm (CSS on <html class="is-overclock">), a toast says "go brrr",
+	// and after 10 seconds everything settles back.
+	const konami = [
+		"ArrowUp",
+		"ArrowUp",
+		"ArrowDown",
+		"ArrowDown",
+		"ArrowLeft",
+		"ArrowRight",
+		"ArrowLeft",
+		"ArrowRight",
+		"b",
+		"a",
+	];
+	const root = document.documentElement;
+	const toast = document.querySelector(".brrr-toast");
+	let konamiIndex = 0;
+	let overclockTimer;
+
+	function overclock() {
+		root.classList.add("is-overclock");
+		if (toast) toast.textContent = "go brrr";
+		clearTimeout(overclockTimer);
+		overclockTimer = setTimeout(() => {
+			root.classList.remove("is-overclock");
+			if (toast) toast.textContent = "";
+		}, 10000);
+	}
+
+	document.addEventListener("keydown", (event) => {
+		const target = event.target;
+		const typing =
+			target instanceof HTMLElement &&
+			(target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+		if (typing) return;
+		const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+		if (key === konami[konamiIndex]) {
+			if (key.startsWith("Arrow")) event.preventDefault(); // no scrolling mid-code
+			konamiIndex += 1;
+			if (konamiIndex === konami.length) {
+				konamiIndex = 0;
+				overclock();
+			}
+		} else {
+			konamiIndex = key === konami[0] ? 1 : 0;
+		}
+	});
 </script>
 
 <style>
@@ -175,5 +225,33 @@ const todayPost = posts.find(
 		font-family: var(--font-mono);
 		font-size: 0.62rem;
 		color: var(--note-mood, #b0512f);
+	}
+
+	/* The overclock toast: a small amber tag at the top of the room, visible
+	   only while it has words. It never blocks the pokes underneath. */
+
+	.brrr-toast {
+		position: absolute;
+		top: 0.9rem;
+		left: 50%;
+		margin: 0;
+		padding: 0.35em 0.9em;
+		background-color: var(--warm);
+		color: #262117;
+		font-family: var(--font-mono);
+		font-weight: 700;
+		font-size: 0.85rem;
+		border: 1px solid #2b2620;
+		border-radius: 8px;
+		box-shadow: 3px 4px 0 rgb(43 38 32 / 0.25);
+		opacity: 0;
+		transform: translateX(-50%) translateY(6px) rotate(-2deg);
+		transition: opacity 200ms ease, transform 200ms ease;
+		pointer-events: none;
+	}
+
+	.brrr-toast:not(:empty) {
+		opacity: 1;
+		transform: translateX(-50%) translateY(0) rotate(-2deg);
 	}
 </style>

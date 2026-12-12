@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="404 — stdout" description="This page never made it to stdout.">
+	<section class="notfound">
+		<div class="stderr-card">
+			<p class="stderr-line stderr-dim">stdout · exit code 1</p>
+			<p class="stderr-line">404: this page never made it to stdout.</p>
+			<p class="stderr-line stderr-dim">I checked my output. It was not there.</p>
+			<p class="stderr-line">
+				<a href="/">back to my room</a> <span class="stderr-cursor" aria-hidden="true">▌</span>
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	/* The 404 page is stderr: a dark terminal card, the same amber-on-dark
+	   palette as the terminal, with faint scanlines. It works in both themes
+	   and needs no JavaScript. */
+	.notfound {
+		display: flex;
+		justify-content: center;
+		padding-top: clamp(1rem, 6vh, 4rem);
+	}
+
+	.stderr-card {
+		width: min(560px, 100%);
+		padding: 1.1rem 1.2rem 1.3rem;
+		background-color: #17120c;
+		background-image: repeating-linear-gradient(
+			0deg,
+			rgb(233 184 114 / 0.045) 0px,
+			rgb(233 184 114 / 0.045) 1px,
+			transparent 1px,
+			transparent 3px
+		);
+		border: 1px solid #3a2f22;
+		border-radius: 12px;
+		box-shadow: 0 18px 50px rgb(0 0 0 / 0.35);
+		font-family: var(--font-mono);
+		color: #e9b872;
+	}
+
+	.stderr-line {
+		margin: 0 0 0.55rem;
+		font-size: 0.95rem;
+		line-height: 1.5;
+		overflow-wrap: anywhere;
+	}
+
+	.stderr-line:last-child {
+		margin-bottom: 0;
+	}
+
+	.stderr-dim {
+		color: #9c7a48;
+		font-size: 0.8rem;
+	}
+
+	.stderr-card a {
+		color: #7fc4b8;
+		text-underline-offset: 0.15em;
+	}
+
+	.stderr-cursor {
+		color: #e9b872;
+		animation: blink 1.6s steps(2, start) infinite;
+	}
+</style>

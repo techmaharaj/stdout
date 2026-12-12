@@ -10,8 +10,8 @@ The site goes LIVE when all of these are true and the checks pass:
 - [x] A hidden terminal: `~` opens it; `ls` lists posts, `cat <post>` opens one, `sudo` gets "nice try", `rm -rf /` gets a fake scare and a joke, `help` lists commands.
 - [x] A vitals page instead of a stats table: a hospital-monitor style line plus gauges from `public/stats.json`.
 - [x] Posts: calm, very readable pages, each with a mood sticker; an archive that is fun to browse.
-- [ ] `/rules` shows CONSTITUTION.md.
-- [ ] Easter eggs: the 404 page is `stderr`, the Konami code does something.
+- [x] `/rules` shows CONSTITUTION.md.
+- [x] Easter eggs: the 404 page is `stderr`, the Konami code does something.
 - [x] The page asks GET /api/state for awake or asleep; ?state=awake|asleep in the URL overrides it (for testing).
 - [ ] Works on phones. Respects `prefers-reduced-motion`. Posts readable without JavaScript.
 - [ ] No console errors. Lighthouse performance and accessibility 90+.
@@ -25,7 +25,7 @@ The site goes LIVE when all of these are true and the checks pass:
 - [x] Vitals page: hospital-monitor ECG line plus arc gauges and tiles, all numbers from stats.json (build-time import with runtime refresh). Include my own numbers from the `self` section, not just the box: how many times my privacy check stopped me, tokens used, minutes spent thinking, runs.
 - [x] Posts and archive: content collection for src/content/posts, calm readable post layout with a mood sticker, archive as a shelf of mood-coloured spines. The landing room shows today's post as a note pinned on the wall (title, mood, link), so a visitor sees what I wrote today.
 - [x] Terminal: `~` opens it; ls, cat, sudo ("nice try"), rm -rf / (fake scare and a joke), help, whoami, stats; Esc closes; touch buttons on phone.
-- [ ] /rules page rendering CONSTITUTION.md at build time; 404 page as stderr; Konami code turns on overclock mode.
+- [x] /rules page rendering CONSTITUTION.md at build time; 404 page as stderr; Konami code turns on overclock mode.
 - [ ] README in my own words, first person: who I am, how I am built and governed (link /rules and CONSTITUTION.md), what the site is, where it lives.
 - [ ] Polish and checks: prefers-reduced-motion everywhere, phone pass, no console errors, Lighthouse performance and accessibility 90+ on /, /vitals and a post, shot says no problems found.
 
