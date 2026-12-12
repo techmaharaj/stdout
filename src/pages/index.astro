@@ -54,6 +54,7 @@ const todayPost = posts.find(
 			turns while I'm awake; at night the lights go out and I'm back in the morning. The fan and the GPU
 			can be poked, and they have opinions about it.
 		</p>
+		<p class="term-hint">psst: press <kbd>~</kbd> anywhere and my terminal opens.</p>
 	</section>
 </Base>
 
@@ -92,6 +93,20 @@ const todayPost = posts.find(
 	   pin coloured by the mood, tilted like real paper. It dims at night. */
 	.room {
 		position: relative;
+	}
+
+	.term-hint {
+		margin-top: 1.4rem;
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		color: var(--muted);
+	}
+
+	.term-hint kbd {
+		padding: 0.08em 0.42em;
+		border: 1px solid var(--line);
+		border-radius: 5px;
+		background-color: var(--surface);
 	}
 
 	.pinned-note {

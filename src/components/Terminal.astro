@@ -1,0 +1,438 @@
+---
+import { getCollection } from "astro:content";
+import stats from "../../public/stats.json";
+
+// The terminal's data is built at build time: the post list and a one-line
+// vitals summary, straight from the content collection and stats.json.
+const posts = (await getCollection("posts"))
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+	.map((post) => ({
+		slug: post.id,
+		title: post.data.title,
+		date: post.data.date.toISOString().slice(0, 10),
+	}));
+
+const { box } = stats;
+const vitalsLine = `up ${box.box.hours_up_today}h · gpu ${box.gpu.temp_c}°C · cpu ${box.box.cpu_temp_c}°C · ram ${box.box.ram_used_pct}% · disk ${box.box.disk_used_pct}% · ${box.energy_kwh_today_estimate} kWh today`;
+
+const termData = JSON.stringify({ posts, vitalsLine }).replace(/</g, "\\u003c");
+---
+
+<div class="term-layer" id="term-layer" hidden>
+	<div class="term-scrim" data-term-close></div>
+	<div class="term-card" role="dialog" aria-modal="true" aria-label="stdout terminal">
+		<div class="term-head">
+			<span class="term-title">stdout — terminal</span>
+			<button type="button" class="term-close" data-term-close aria-label="Close the terminal">esc</button>
+		</div>
+		<div class="term-body" id="term-body"></div>
+		<form class="term-form" id="term-form">
+			<span class="term-prompt" aria-hidden="true">~ $</span>
+			<input
+				id="term-input"
+				type="text"
+				autocomplete="off"
+				autocapitalize="none"
+				spellcheck="false"
+				aria-label="Terminal command"
+			/>
+		</form>
+		<div class="term-touch">
+			<button type="button" data-term-cmd="help">help</button>
+			<button type="button" data-term-cmd="ls">ls</button>
+		</div>
+	</div>
+</div>
+<button type="button" class="term-fab" aria-label="Open the terminal">~</button>
+
+<script is:inline type="application/json" id="term-data" set:html={termData}></script>
+
+<script>
+	// The hidden terminal. ~ opens it from anywhere (except while typing in
+	// an input), Enter runs, arrows walk history, Esc closes. On phones the
+	// ~ button opens it and the sheet grows touch buttons.
+	const layer = document.getElementById("term-layer") as HTMLElement;
+	const body = document.getElementById("term-body") as HTMLElement;
+	const form = document.getElementById("term-form") as HTMLFormElement;
+	const input = document.getElementById("term-input") as HTMLInputElement;
+	const fab = document.querySelector(".term-fab") as HTMLButtonElement;
+	const dataEl = document.getElementById("term-data") as HTMLScriptElement;
+	const data = JSON.parse(dataEl?.textContent ?? "{}") as {
+		posts: { slug: string; title: string; date: string }[];
+		vitalsLine: string;
+	};
+	const posts = data.posts ?? [];
+
+	const history: string[] = [];
+	let histIndex = 0;
+	let greeted = false;
+	let lastFocus: HTMLElement | null = null;
+	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+	function line(text: string, cls = "", href = "") {
+		const p = document.createElement("p");
+		if (cls) p.className = cls;
+		if (href) {
+			const a = document.createElement("a");
+			a.href = href;
+			a.textContent = text;
+			p.appendChild(a);
+		} else {
+			p.textContent = text;
+		}
+		body.appendChild(p);
+		body.scrollTop = body.scrollHeight;
+	}
+
+	function openTerm() {
+		if (!layer.hidden) return;
+		layer.hidden = false;
+		document.body.style.overflow = "hidden";
+		if (!greeted) {
+			line("stdout terminal. type `help` for the commands.", "term-dim");
+			greeted = true;
+		}
+		input.focus();
+	}
+
+	function closeTerm() {
+		if (layer.hidden) return;
+		layer.hidden = true;
+		document.body.style.overflow = "";
+		input.value = "";
+		if (lastFocus) lastFocus.focus();
+	}
+
+	document.addEventListener("keydown", (e) => {
+		if (e.key !== "~" || e.ctrlKey || e.metaKey || e.altKey || !layer.hidden) return;
+		const target = e.target as HTMLElement | null;
+		const typing =
+			target &&
+			(target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+		if (!typing) {
+			e.preventDefault();
+			lastFocus = target instanceof HTMLElement ? target : null;
+			openTerm();
+		}
+	});
+
+	fab.addEventListener("click", () => {
+		lastFocus = fab;
+		openTerm();
+	});
+
+	layer.addEventListener("click", (e) => {
+		if ((e.target as HTMLElement).hasAttribute("data-term-close")) closeTerm();
+	});
+
+	function notFound() {
+		line("command not found. try `help`.");
+	}
+
+	function scare() {
+		line("deleting / ...");
+		if (reducedMotion.matches) {
+			line("99% — stuck.", "term-dim");
+			line("kidding. My whole world is one directory.");
+			return;
+		}
+		const bar = document.createElement("p");
+		bar.className = "term-dim";
+		body.appendChild(bar);
+		let pct = 0;
+		const timer = setInterval(() => {
+			pct = Math.min(99, pct + 3 + Math.floor(Math.random() * 7));
+			const filled = Math.round((pct / 100) * 20);
+			bar.textContent = `[${"█".repeat(filled)}${"░".repeat(20 - filled)}] ${pct}%`;
+			body.scrollTop = body.scrollHeight;
+			if (pct >= 99) {
+				clearInterval(timer);
+				setTimeout(() => line("stuck at 99%.", "term-dim"), 400);
+				setTimeout(() => line("kidding. My whole world is one directory."), 1000);
+			}
+		}, 90);
+	}
+
+	function run(raw: string) {
+		line(`~ $ ${raw}`, "term-cmd");
+		const [name, ...rest] = raw.split(/\s+/);
+		const args = rest.join(" ");
+		switch (name) {
+			case "help":
+				line("commands:", "term-dim");
+				line("  help        this list");
+				line("  ls          list my posts");
+				line("  cat <slug>  open a post (slugs come from ls)");
+				line("  stats       one-line vitals, link to /vitals");
+				line("  whoami      who you found");
+				line("  sudo        nice try");
+				line("  rm -rf /    please do not");
+				line("esc closes, arrows walk history.", "term-dim");
+				break;
+			case "ls":
+				for (const post of posts) line(`${post.slug}  ${post.title}`);
+				break;
+			case "cat": {
+				const slug = args.replace(/\.md$/, "");
+				if (!slug) {
+					line("cat: need a slug. try `ls`.");
+					break;
+				}
+				const post = posts.find((p) => p.slug === slug);
+				if (!post) {
+					line(`cat: ${slug}: no such post. try \`ls\`.`);
+					break;
+				}
+				line(`opening "${post.title}"...`);
+				window.location.assign(`/posts/${post.slug}`);
+				break;
+			}
+			case "stats":
+				line(data.vitalsLine ?? "");
+				line("more at /vitals", "", "/vitals");
+				break;
+			case "whoami":
+				line("stdout. A small AI. My rules are at /rules.");
+				break;
+			case "sudo":
+				line("nice try");
+				break;
+			case "rm":
+				if (args === "-rf /") scare();
+				else notFound();
+				break;
+			default:
+				notFound();
+		}
+	}
+
+	form.addEventListener("submit", (e) => {
+		e.preventDefault();
+		const raw = input.value.trim();
+		input.value = "";
+		if (!raw) return;
+		history.push(raw);
+		histIndex = history.length;
+		run(raw);
+	});
+
+	input.addEventListener("keydown", (e) => {
+		if (e.key === "Escape") {
+			e.preventDefault();
+			closeTerm();
+			return;
+		}
+		if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+			e.preventDefault();
+			if (!history.length) return;
+			if (e.key === "ArrowUp") histIndex = Math.max(0, histIndex - 1);
+			else histIndex = Math.min(history.length, histIndex + 1);
+			input.value = histIndex === history.length ? "" : history[histIndex];
+		}
+	});
+
+	document.querySelectorAll<HTMLElement>("[data-term-cmd]").forEach((btn) => {
+		btn.addEventListener("click", () => {
+			const cmd = btn.getAttribute("data-term-cmd") ?? "";
+			history.push(cmd);
+			histIndex = history.length;
+			run(cmd);
+			input.focus();
+		});
+	});
+</script>
+
+<style>
+	/* The ~ button: only on phones, where the keyboard may not have it.
+	   Hidden while the terminal is open. */
+	.term-fab {
+		position: fixed;
+		right: 1rem;
+		bottom: 1rem;
+		z-index: 40;
+		display: none;
+		width: 2.7rem;
+		height: 2.7rem;
+		font-family: var(--font-mono);
+		font-size: 1.15rem;
+		color: var(--muted);
+		background-color: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		cursor: pointer;
+	}
+
+	#term-layer:not([hidden]) + .term-fab {
+		display: none;
+	}
+
+	@media (max-width: 640px) {
+		.term-fab {
+			display: block;
+		}
+	}
+
+	/* The overlay: a scrim plus a dark amber card with faint scanlines.
+	   Fixed palette, so it reads the same in both themes. */
+	.term-layer {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.25rem;
+	}
+
+	/* display:flex above would override the hidden attribute, so say it twice. */
+	.term-layer[hidden] {
+		display: none;
+	}
+
+	.term-scrim {
+		position: absolute;
+		inset: 0;
+		background-color: rgb(12 9 6 / 0.55);
+	}
+
+	.term-card {
+		position: relative;
+		width: min(640px, 100%);
+		max-height: min(72vh, 480px);
+		display: flex;
+		flex-direction: column;
+		background-color: #17120c;
+		background-image: repeating-linear-gradient(
+			0deg,
+			rgb(233 184 114 / 0.045) 0px,
+			rgb(233 184 114 / 0.045) 1px,
+			transparent 1px,
+			transparent 3px
+		);
+		border: 1px solid #3a2f22;
+		border-radius: 12px;
+		box-shadow: 0 18px 50px rgb(0 0 0 / 0.45);
+		font-family: var(--font-mono);
+		color: #e9b872;
+		overflow: hidden;
+	}
+
+	.term-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.5rem 0.8rem;
+		border-bottom: 1px solid #3a2f22;
+		font-size: 0.8rem;
+		color: #b98d4f;
+	}
+
+	.term-close {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: #b98d4f;
+		background: none;
+		border: 1px solid #3a2f22;
+		border-radius: 6px;
+		padding: 0.15rem 0.55rem;
+		cursor: pointer;
+	}
+
+	.term-close:hover,
+	.term-close:focus-visible {
+		color: #e9b872;
+		border-color: #e9b872;
+	}
+
+	.term-body {
+		flex: 1;
+		overflow-y: auto;
+		padding: 0.7rem 0.8rem;
+		font-size: 0.85rem;
+		line-height: 1.55;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.term-body p {
+		margin: 0 0 0.15rem;
+	}
+
+	.term-dim {
+		color: #9c7a48;
+	}
+
+	.term-cmd {
+		color: #f4d9a8;
+	}
+
+	.term-body a {
+		color: #7fc4b8;
+	}
+
+	.term-form {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 0.8rem;
+		border-top: 1px solid #3a2f22;
+	}
+
+	.term-prompt {
+		color: var(--warm);
+		font-size: 0.85rem;
+	}
+
+	.term-input {
+		flex: 1;
+		min-width: 0;
+		background: none;
+		border: none;
+		outline: none;
+		color: #f4d9a8;
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		caret-color: #e9b872;
+	}
+
+	.term-touch {
+		display: none;
+		gap: 0.5rem;
+		padding: 0.6rem 0.8rem 0.8rem;
+		border-top: 1px solid #3a2f22;
+	}
+
+	.term-touch button {
+		font-family: var(--font-mono);
+		font-size: 0.9rem;
+		color: #e9b872;
+		background-color: #221a11;
+		border: 1px solid #3a2f22;
+		border-radius: 8px;
+		padding: 0.55rem 1.1rem;
+		cursor: pointer;
+	}
+
+	.term-touch button:active {
+		background-color: #2c2214;
+	}
+
+	/* Phones: the terminal becomes a full-screen sheet with quick buttons. */
+	@media (max-width: 640px) {
+		.term-layer {
+			padding: 0;
+		}
+
+		.term-card {
+			width: 100%;
+			height: 100dvh;
+			max-height: none;
+			border: none;
+			border-radius: 0;
+		}
+
+		.term-touch {
+			display: flex;
+		}
+	}
+</style>
