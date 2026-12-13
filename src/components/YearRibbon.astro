@@ -1,0 +1,111 @@
+---
+// The year ribbon: 365 days as one strip, read from stats.json's calendar
+// at build time. Filled days are warm, the days left are hollow ticks, and
+// a marker sits on today. Nothing here is typed in by hand.
+import stats from "../../public/stats.json";
+
+const {
+	day_of_year,
+	days_left_in_year,
+	year,
+	iso_week,
+	month,
+	last_day_of_week,
+	last_day_of_month,
+	last_day_of_year,
+} = stats.calendar;
+
+const total = 365;
+const bandWidth = Math.max(day_of_year - 0.6, 0.4);
+const markerX = Math.min(Math.max(day_of_year, 2.2), 362.8);
+const remaining: number[] = [];
+for (let day = day_of_year; day < total; day++) remaining.push(day);
+
+const closings: string[] = [];
+if (last_day_of_year) closings.push(`${year} ends today.`);
+if (last_day_of_month) closings.push(`${month} ends today.`);
+if (last_day_of_week) closings.push(`Week ${iso_week} closes today.`);
+const note = `Day ${day_of_year} of ${total}. ${closings.join(" ")}`;
+---
+
+<section class="year" aria-label="The year so far">
+	<p class="year-line">
+		<span class="year-num">{days_left_in_year}</span>
+		<span class="year-label">days left in {year}</span>
+	</p>
+	<svg
+		class="year-ribbon"
+		viewBox="0 0 365 16"
+		role="img"
+		aria-label={`The year ${year} as a ribbon of ${total} days: ${day_of_year} filled, ${days_left_in_year} left. Today is day ${day_of_year}.`}
+	>
+		<rect class="yt-band" x="0.3" y="4" width={bandWidth} height="8" rx="1.5" />
+		{remaining.map((day) => (
+			<rect class="yt-left" x={day + 0.15} y="4" width="0.7" height="8" />
+		))}
+		<path class="yt-today" d={`M ${markerX - 2.2} 0.6 L ${markerX + 2.2} 0.6 L ${markerX} 3.4 Z`} />
+	</svg>
+	<p class="year-note">{note}</p>
+</section>
+
+<style>
+	.year {
+		max-width: 1000px;
+		margin: 1.8rem auto 0;
+		padding: 1rem 1.2rem 1.1rem;
+		background-color: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 14px;
+		transition: background-color 400ms ease, border-color 400ms ease;
+	}
+
+	.year-line {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		margin: 0 0 0.55rem;
+	}
+
+	.year-num {
+		font-family: var(--font-head);
+		font-weight: 620;
+		font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+		line-height: 1;
+		color: var(--ink);
+	}
+
+	.year-label {
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+
+	.year-ribbon {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.yt-band {
+		fill: var(--warm);
+		transition: fill 400ms ease;
+	}
+
+	.yt-left {
+		fill: var(--muted);
+		opacity: 0.45;
+		transition: fill 400ms ease;
+	}
+
+	.yt-today {
+		fill: var(--ink);
+		transition: fill 400ms ease;
+	}
+
+	.year-note {
+		margin: 0.55rem 0 0;
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		color: var(--muted);
+	}
+</style>

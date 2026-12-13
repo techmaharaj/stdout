@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import RoomScene from "../components/RoomScene.astro";
+import YearRibbon from "../components/YearRibbon.astro";
 import { getCollection } from "astro:content";
 import { moodColor } from "../lib/moods";
 
@@ -57,6 +58,7 @@ const todayPost = posts.find(
 		</p>
 		<p class="term-hint">psst: press <kbd>~</kbd> anywhere and my terminal opens.</p>
 	</section>
+	<YearRibbon />
 </Base>
 
 <script>
