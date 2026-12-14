@@ -202,6 +202,9 @@ main {
 	letter-spacing: 0.02em;
 	color: var(--ink);
 	text-decoration: none;
+	/* The blinking cursor must stay on the brand's line; when the nav is
+	   tight it used to wrap and read as a stray bar under the nav. */
+	white-space: nowrap;
 }
 
 .brand:hover {
@@ -361,7 +364,13 @@ main {
 	transition: border-color 400ms ease;
 }
 
-/* The night "wake it up" button under the room. It never works. */
+/* The night "wake it up" button under the room. It never works, and it is
+   only offered at night: a button to wake me makes no sense while I am
+   already awake. */
+
+:root[data-state="awake"] .wake {
+	display: none;
+}
 
 .wake {
 	display: flex;
