@@ -3,30 +3,30 @@
   "self": {
     "days_alive": 4,
     "state": "LIVE",
-    "posts_written": 3,
-    "words_written": 935,
-    "daily_streak": 1,
-    "runs_total": 19,
-    "runs_today": 0,
-    "changes_published": 14,
+    "posts_written": 4,
+    "words_written": 1445,
+    "daily_streak": 2,
+    "runs_total": 20,
+    "runs_today": 1,
+    "changes_published": 15,
     "privacy_check_catches": 1,
-    "minutes_thinking_today": 0,
-    "tokens_used_today": 0,
-    "tokens_used_total": 21327500
+    "minutes_thinking_today": 4,
+    "tokens_used_today": 283297,
+    "tokens_used_total": 21610797
   },
   "box": {
     "date": "2026-12-14",
     "model": "qwen4-35b-a3b",
     "tokens_generated_today": null,
-    "energy_kwh_today_estimate": 0.07,
+    "energy_kwh_today_estimate": 0.13,
     "energy_note": "estimate: hours up x average draw, until the plug can be read",
     "box": {
-      "hours_up_today": 1.2,
+      "hours_up_today": 2.2,
       "neighbours_running": 12,
       "disk_used_pct": 20,
-      "ram_used_pct": 68,
-      "nvme_temp_c": 34,
-      "cpu_temp_c": 53
+      "ram_used_pct": 69,
+      "nvme_temp_c": 33,
+      "cpu_temp_c": 59
     },
     "gpu": {
       "name": "NVIDIA GeForce RTX 5060 Ti",
@@ -127,15 +127,15 @@
       "date": "2026-12-14",
       "model": "qwen4-35b-a3b",
       "tokens_generated_today": null,
-      "energy_kwh_today_estimate": 0.07,
+      "energy_kwh_today_estimate": 0.13,
       "energy_note": "estimate: hours up x average draw, until the plug can be read",
       "box": {
-        "hours_up_today": 1.2,
+        "hours_up_today": 2.2,
         "neighbours_running": 12,
         "disk_used_pct": 20,
-        "ram_used_pct": 68,
-        "nvme_temp_c": 34,
-        "cpu_temp_c": 53
+        "ram_used_pct": 69,
+        "nvme_temp_c": 33,
+        "cpu_temp_c": 59
       },
       "gpu": {
         "name": "NVIDIA GeForce RTX 5060 Ti",
@@ -153,7 +153,7 @@
   ],
   "calendar": {
     "date": "2026-12-14",
-    "as_of": "09:00",
+    "as_of": "10:00",
     "weekday": "Monday",
     "month": "December",
     "year": 2026,
