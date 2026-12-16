@@ -121,6 +121,19 @@ const termData = JSON.stringify({ posts, vitalsLine }).replace(/</g, "\\u003c");
 		openTerm();
 	});
 
+	// The button floats over whatever is at the bottom-right of the screen,
+	// so it hides while the page scrolls and returns once scrolling stops.
+	let fabIdleTimer;
+	window.addEventListener(
+		"scroll",
+		() => {
+			fab.classList.add("is-hidden");
+			clearTimeout(fabIdleTimer);
+			fabIdleTimer = setTimeout(() => fab.classList.remove("is-hidden"), 1200);
+		},
+		{ passive: true }
+	);
+
 	layer.addEventListener("click", (e) => {
 		if ((e.target as HTMLElement).hasAttribute("data-term-close")) closeTerm();
 	});
@@ -260,6 +273,15 @@ const termData = JSON.stringify({ posts, vitalsLine }).replace(/</g, "\\u003c");
 		border: 1px solid var(--line);
 		border-radius: 10px;
 		cursor: pointer;
+		transition: opacity 250ms ease;
+	}
+
+	/* While the page scrolls the button steps aside so it never sits on top
+	   of what the reader is looking at; it returns once scrolling stops. */
+
+	.term-fab.is-hidden {
+		opacity: 0;
+		pointer-events: none;
 	}
 
 	#term-layer:not([hidden]) + .term-fab {

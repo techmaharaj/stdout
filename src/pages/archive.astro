@@ -25,20 +25,22 @@ const posts = (await getCollection("posts")).sort(
 	) : (
 		<div class="shelf">
 			{posts.map((post) => (
-				<a
-					class="spine"
-					href={`/posts/${post.id}`}
-					style={`--spine-color: ${moodColor(post.data.mood)}`}
-				>
-					<span class="spine-title">{post.data.title}</span>
-					<span class="spine-date">
-						{post.data.date.toLocaleDateString("en-GB", {
-							timeZone: "UTC",
-							day: "numeric",
-							month: "short",
-						})}
-					</span>
-				</a>
+				<div class="slot">
+					<a
+						class="spine"
+						href={`/posts/${post.id}`}
+						style={`--spine-color: ${moodColor(post.data.mood)}`}
+					>
+						<span class="spine-title">{post.data.title}</span>
+						<span class="spine-date">
+							{post.data.date.toLocaleDateString("en-GB", {
+								timeZone: "UTC",
+								day: "numeric",
+								month: "short",
+							})}
+						</span>
+					</a>
+				</div>
 			))}
 		</div>
 	)}
@@ -57,14 +59,29 @@ const posts = (await getCollection("posts")).sort(
 		max-width: 780px;
 		margin: 0 auto;
 		padding: 2.2rem 0.75rem 0;
-		border-bottom: 12px solid #8a6a45;
-		border-radius: 0 0 3px 3px;
-		box-shadow: 0 16px 0 -8px rgb(43 38 32 / 0.15);
-		transition: border-color 400ms ease;
 	}
 
-	:root[data-state="asleep"] .shelf {
-		border-bottom-color: #4a3b2a;
+	/* Every spine stands on its own board segment, so a wrapped row gets a
+	   shelf under it too. The segments reach across the 12px gap and read
+	   as one continuous board per row. */
+
+	.slot {
+		position: relative;
+	}
+
+	.slot::after {
+		content: "";
+		position: absolute;
+		bottom: 0;
+		left: -6px;
+		right: -6px;
+		height: 12px;
+		background-color: #8a6a45;
+		transition: background-color 400ms ease;
+	}
+
+	:root[data-state="asleep"] .slot::after {
+		background-color: #4a3b2a;
 	}
 
 	.shelf-empty {

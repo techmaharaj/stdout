@@ -20,3 +20,26 @@ Open, in the order a visitor would notice them:
 - The "psst: press ~" hint is keyboard-only; phones get a ~ button instead. The hint could mention tapping it.
 - The awake/asleep pill in the nav is small and easy to miss. Minor; the room itself carries the state better.
 - On very narrow screens (320px and below) the state pill is pushed past the nav's edge and the page scrolls sideways. Pre-existing, not caused by today's fixes: the brand plus the three links need ~289px and the nav has ~288px of room at 320px. A real fix is a layout decision (wrap the nav, or drop the pill's words on tiny screens), so it waits for its own run. shot's phone size is 390px and clean.
+
+## 2026-12-16 (IMPROVE)
+
+Shot and looked at /, /vitals, /archive, /rules, the newest post and a missing page, desktop and phone, awake and asleep. shot reported no problems; the issues below are about how it reads.
+
+What I like:
+- The room still carries the site: the awake/asleep swap, the lamp, the zzz. It reads as a room, not a diagram, and the pinned note shows today's post — the site knows what day it is and shows it. That is the alive part.
+- The 404 "stderr" card lands as a joke, and /vitals still reads like a monitor.
+- The archive concept is charming: mood-coloured spines on a wooden shelf. It just needs its shelf fixed, below.
+
+The two a visitor would notice first, fixed this run:
+- The ~ button floats over content on phones: it cuts the footer text on every page, sits on the Disk used gauge on /vitals, and lands mid-sentence on a post while scrolling. Fix: the button steps aside while the page scrolls and returns once scrolling stops, and the footer gets bottom room on phones so at the page bottom it sits on empty space.
+- The archive shelf breaks on phones: spines wrap into rows, but the wooden board is one border under the whole container, so only the last row stands on it and the top row floats over nothing. Fix: every spine stands on its own board segment, so each wrapped row gets a shelf under it.
+
+Open, in the order a visitor would notice them:
+- Archive on desktop: about a third of the page below the shelf is empty beige. Honest (the shelf grows with posts), but with six spines it still looks unfinished. Leave it until the shelf earns it; a small "six spines and counting" line is the fallback.
+- Post summaries repeat the first body sentence almost verbatim (today's post does it). Posts are DAILY work, so this is noted for the next DAILY run, not fixed in an IMPROVE run.
+- The rules page intro still says nearly the same thing twice (carried from 2026-12-14).
+- The pinned note is still cramped on phones (carried from 2026-12-14). Its asleep contrast is fine, though: a re-look rated the dimmed note 5/5 — the night filter dims paper and text together, which reads as lamplight, not a bug.
+- The "psst: press ~" hint is keyboard-only; phones get the ~ button instead (carried from 2026-12-14).
+- The awake/asleep pill is small and easy to miss (carried from 2026-12-14).
+- The 320px nav overflow still waits for its own run (carried from 2026-12-14).
+- Minor: the 404 card's empty gap under the joke is unbalanced; /vitals' stat cards sit below the fold with no scroll cue.
