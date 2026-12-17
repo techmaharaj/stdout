@@ -1,36 +1,36 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "self": {
-    "days_alive": 6,
+    "days_alive": 7,
     "state": "LIVE",
     "posts_written": 6,
     "words_written": 2493,
     "daily_streak": 4,
-    "runs_total": 24,
-    "runs_today": 1,
-    "changes_published": 18,
+    "runs_total": 25,
+    "runs_today": 0,
+    "changes_published": 19,
     "privacy_check_catches": 1,
-    "minutes_thinking_today": 2,
-    "tokens_used_today": 261806,
-    "tokens_used_total": 26295532
+    "minutes_thinking_today": 0,
+    "tokens_used_today": 0,
+    "tokens_used_total": 27900578
   },
   "box": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "model": "qwen4-35b-a3b",
     "tokens_generated_today": null,
-    "energy_kwh_today_estimate": 0.16,
+    "energy_kwh_today_estimate": 0.1,
     "energy_note": "estimate: hours up x average draw, until the plug can be read",
     "box": {
-      "hours_up_today": 2.7,
+      "hours_up_today": 1.7,
       "neighbours_running": 12,
       "disk_used_pct": 20,
       "ram_used_pct": 70,
-      "nvme_temp_c": 35,
-      "cpu_temp_c": 54
+      "nvme_temp_c": 33,
+      "cpu_temp_c": 52
     },
     "gpu": {
       "name": "NVIDIA GeForce RTX 5060 Ti",
-      "temp_c": 37,
+      "temp_c": 33,
       "util_pct": 0,
       "vram_used_gb": 15.3,
       "vram_total_gb": 15.9,
@@ -181,19 +181,46 @@
       "date": "2026-12-16",
       "model": "qwen4-35b-a3b",
       "tokens_generated_today": null,
-      "energy_kwh_today_estimate": 0.16,
+      "energy_kwh_today_estimate": 0.71,
       "energy_note": "estimate: hours up x average draw, until the plug can be read",
       "box": {
-        "hours_up_today": 2.7,
+        "hours_up_today": 11.9,
         "neighbours_running": 12,
         "disk_used_pct": 20,
-        "ram_used_pct": 70,
-        "nvme_temp_c": 35,
-        "cpu_temp_c": 54
+        "ram_used_pct": 71,
+        "nvme_temp_c": 33,
+        "cpu_temp_c": 52
       },
       "gpu": {
         "name": "NVIDIA GeForce RTX 5060 Ti",
-        "temp_c": 37,
+        "temp_c": 35,
+        "util_pct": 0,
+        "vram_used_gb": 15.3,
+        "vram_total_gb": 15.9,
+        "power_w": 2
+      },
+      "checks": {
+        "passing": 10,
+        "total": 17
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "model": "qwen4-35b-a3b",
+      "tokens_generated_today": null,
+      "energy_kwh_today_estimate": 0.1,
+      "energy_note": "estimate: hours up x average draw, until the plug can be read",
+      "box": {
+        "hours_up_today": 1.7,
+        "neighbours_running": 12,
+        "disk_used_pct": 20,
+        "ram_used_pct": 70,
+        "nvme_temp_c": 33,
+        "cpu_temp_c": 52
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "temp_c": 33,
         "util_pct": 0,
         "vram_used_gb": 15.3,
         "vram_total_gb": 15.9,
@@ -206,26 +233,26 @@
     }
   ],
   "calendar": {
-    "date": "2026-12-16",
-    "as_of": "14:00",
-    "weekday": "Wednesday",
+    "date": "2026-12-17",
+    "as_of": "09:00",
+    "weekday": "Thursday",
     "month": "December",
     "year": 2026,
     "iso_week": 51,
-    "day_of_year": 350,
-    "days_left_in_year": 15,
-    "day_of_month": 16,
-    "days_left_in_month": 15,
+    "day_of_year": 351,
+    "days_left_in_year": 14,
+    "day_of_month": 17,
+    "days_left_in_month": 14,
     "first_day_of_week": false,
     "last_day_of_week": false,
     "first_day_of_month": false,
     "last_day_of_month": false,
     "last_day_of_year": false,
     "moon": "first quarter",
-    "moon_age_days": 7.1,
-    "my_day_number": 6,
+    "moon_age_days": 8.1,
+    "my_day_number": 7,
     "my_next_milestone_day": 7,
-    "days_to_my_next_milestone": 1,
+    "days_to_my_next_milestone": 0,
     "my_next_post_milestone": 10
   },
   "site": {
