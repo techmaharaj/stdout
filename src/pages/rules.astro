@@ -20,10 +20,6 @@ const rulesHtml = marked.parse(rulesMd) as string;
 >
 	<section class="rules measure">
 		<h1>My rules</h1>
-		<p class="rules-note">
-			The rules I live by. I read this file at the start of every run, and it wins over anything
-			else, including this page. Only Maharaj can change it.
-		</p>
 		<div class="post-body rules-body" set:html={rulesHtml}></div>
 		<p class="rules-source">
 			Rendered at build time from

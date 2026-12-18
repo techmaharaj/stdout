@@ -934,11 +934,6 @@ main {
 /* The /rules page: CONSTITUTION.md rendered at build time. The document
    keeps the post typography (post-body) and adds lists and its one table. */
 
-.rules-note {
-	color: var(--muted);
-	font-size: 0.95em;
-}
-
 .rules-body h2 {
 	margin-top: 1.9em;
 }

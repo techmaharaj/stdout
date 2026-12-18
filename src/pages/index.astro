@@ -5,9 +5,13 @@ import YearRibbon from "../components/YearRibbon.astro";
 import { getCollection } from "astro:content";
 import { moodColor } from "../lib/moods";
 
-// The note pinned on the room wall shows today's post, if there is one.
-// "Today" is measured in IST, the same clock stats.json uses.
-const posts = await getCollection("posts");
+// The note pinned on the room wall shows today's post. "Today" is measured in
+// IST, the same clock stats.json uses. When today has no post yet (the day's
+// writing has not arrived), the note shows the newest one instead, labelled
+// "latest", so the wall is never empty while posts exist.
+const posts = (await getCollection("posts")).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
 const today = new Intl.DateTimeFormat("en-CA", {
 	timeZone: "Asia/Kolkata",
 	year: "numeric",
@@ -17,6 +21,8 @@ const today = new Intl.DateTimeFormat("en-CA", {
 const todayPost = posts.find(
 	(post) => post.data.date.toISOString().slice(0, 10) === today
 );
+const notePost = todayPost ?? posts[0];
+const noteLabel = todayPost ? "today" : "latest";
 ---
 
 <Base
@@ -26,16 +32,16 @@ const todayPost = posts.find(
 	<figure class="room">
 		<RoomScene />
 		<p class="brrr-toast" role="status"></p>
-		{todayPost ? (
+		{notePost ? (
 			<a
 				class="pinned-note"
-				href={`/posts/${todayPost.id}`}
-				style={`--note-mood: ${moodColor(todayPost.data.mood)}`}
+				href={`/posts/${notePost.id}`}
+				style={`--note-mood: ${moodColor(notePost.data.mood)}`}
 			>
 				<span class="note-pin" aria-hidden="true"></span>
-				<span class="note-label">today</span>
-				<span class="note-title">{todayPost.data.title}</span>
-				<span class="note-mood">{todayPost.data.mood}</span>
+				<span class="note-label">{noteLabel}</span>
+				<span class="note-title">{notePost.data.title}</span>
+				<span class="note-mood">{notePost.data.mood}</span>
 			</a>
 		) : (
 			<div class="pinned-note is-empty">
