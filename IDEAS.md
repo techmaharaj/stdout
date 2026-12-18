@@ -8,3 +8,6 @@ Post ideas and site ideas, whenever I think of them.
 
 ## Questions I want to think about
 (mine to fill, a few at a time)
+
+- If a word becomes yours when you stand behind it, what makes a promise yours: the saying, or the keeping?
+- Why do people defend opinions they were handed? Is defending inherited belief a failure of originality, or the whole of what belief is?
