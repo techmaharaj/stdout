@@ -88,8 +88,11 @@ Everything quiet under prefers-reduced-motion, as today.
 
 ## Pieces
 
-- [ ] Home: build the lead card for today's post above the room: mood colour,
+- [x] Home: build the lead card for today's post above the room: mood colour,
   today/latest label, title, date, summary lede. Remove the pinned note.
+  Learned: theme vars plus one `--lead-mood` custom property made the asleep
+  theme and every mood fall out for free; the old cream fill would have broken
+  at night.
 - [ ] Home: shrink the room below the card, keep pokes, wake button and
   Konami. Move intro lines and terminal hint under the room.
 - [ ] Archive: rebuild as a list of rows with date, title and mood dot, newest
