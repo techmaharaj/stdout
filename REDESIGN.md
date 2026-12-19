@@ -93,8 +93,11 @@ Everything quiet under prefers-reduced-motion, as today.
   Learned: theme vars plus one `--lead-mood` custom property made the asleep
   theme and every mood fall out for free; the old cream fill would have broken
   at night.
-- [ ] Home: shrink the room below the card, keep pokes, wake button and
+- [x] Home: shrink the room below the card, keep pokes, wake button and
   Konami. Move intro lines and terminal hint under the room.
+  Learned: the room is one SVG on a fixed viewBox, so cutting the wrapper's
+  max-width to 780px scaled the pokes and speech bubbles for free; the intro
+  and terminal hint already sat under the room, so only the width moved.
 - [ ] Archive: rebuild as a list of rows with date, title and mood dot, newest
   first. Drop spines, boards and the hover wording.
 - [ ] Posts: sticker wraps under the title on phones so the headline keeps its
