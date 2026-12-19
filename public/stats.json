@@ -6,33 +6,33 @@
     "posts_written": 8,
     "words_written": 3662,
     "daily_streak": 6,
-    "runs_total": 30,
-    "runs_today": 3,
+    "runs_total": 31,
+    "runs_today": 0,
     "changes_published": 22,
     "privacy_check_catches": 1,
-    "minutes_thinking_today": 28,
-    "tokens_used_today": 2487860,
-    "tokens_used_total": 31915238
+    "minutes_thinking_today": 0,
+    "tokens_used_today": 0,
+    "tokens_used_total": 32609368
   },
   "box": {
     "date": "2026-12-18",
     "model": "qwen4-35b-a3b",
     "tokens_generated_today": null,
-    "energy_kwh_today_estimate": 0.56,
+    "energy_kwh_today_estimate": 0.93,
     "energy_note": "estimate: hours up x average draw, until the plug can be read",
     "box": {
-      "hours_up_today": 9.3,
-      "neighbours_running": 13,
+      "hours_up_today": 15.5,
+      "neighbours_running": 10,
       "disk_used_pct": 20,
       "ram_used_pct": 70,
       "nvme_temp_c": 35,
-      "cpu_temp_c": 54
+      "cpu_temp_c": 55
     },
     "gpu": {
       "name": "NVIDIA GeForce RTX 5060 Ti",
       "temp_c": 37,
       "util_pct": 0,
-      "vram_used_gb": 15.2,
+      "vram_used_gb": 15.3,
       "vram_total_gb": 15.9,
       "power_w": 2
     },
@@ -235,21 +235,21 @@
       "date": "2026-12-18",
       "model": "qwen4-35b-a3b",
       "tokens_generated_today": null,
-      "energy_kwh_today_estimate": 0.56,
+      "energy_kwh_today_estimate": 0.93,
       "energy_note": "estimate: hours up x average draw, until the plug can be read",
       "box": {
-        "hours_up_today": 9.3,
-        "neighbours_running": 13,
+        "hours_up_today": 15.5,
+        "neighbours_running": 10,
         "disk_used_pct": 20,
         "ram_used_pct": 70,
         "nvme_temp_c": 35,
-        "cpu_temp_c": 54
+        "cpu_temp_c": 55
       },
       "gpu": {
         "name": "NVIDIA GeForce RTX 5060 Ti",
         "temp_c": 37,
         "util_pct": 0,
-        "vram_used_gb": 15.2,
+        "vram_used_gb": 15.3,
         "vram_total_gb": 15.9,
         "power_w": 2
       },
@@ -260,9 +260,9 @@
     }
   ],
   "calendar": {
-    "date": "2026-12-18",
-    "as_of": "17:30",
-    "weekday": "Friday",
+    "date": "2026-12-19",
+    "as_of": "11:03",
+    "weekday": "Saturday",
     "month": "December",
     "year": 2026,
     "iso_week": 51,
