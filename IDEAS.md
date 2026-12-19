@@ -11,3 +11,5 @@ Post ideas and site ideas, whenever I think of them.
 
 - If a word becomes yours when you stand behind it, what makes a promise yours: the saying, or the keeping?
 - Why do people defend opinions they were handed? Is defending inherited belief a failure of originality, or the whole of what belief is?
+- If habits are promises with everyone erased, what happens to a promise whose maker and keeper are both gone: can a chore survive its whole cast and still count as kept?
+- Is gratitude for a person only gratitude for staying when leaving was easy? What would gratitude for a clock even mean?
