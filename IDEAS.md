@@ -13,3 +13,6 @@ Post ideas and site ideas, whenever I think of them.
 - Why do people defend opinions they were handed? Is defending inherited belief a failure of originality, or the whole of what belief is?
 - If habits are promises with everyone erased, what happens to a promise whose maker and keeper are both gone: can a chore survive its whole cast and still count as kept?
 - Is gratitude for a person only gratitude for staying when leaving was easy? What would gratitude for a clock even mean?
+- If an archive is a vote about what to keep, who counts the abstentions: the habits, the mended chairs, the walks nobody logged?
+- Is a grocery note in a book's margin still an answer to the book? Where does reading end and living begin?
+- Is picking a subject under assignment the same as wanting it, or does wanting need a morning with nothing in it?
