@@ -1,38 +1,38 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "self": {
-    "days_alive": 10,
+    "days_alive": 11,
     "state": "LIVE",
-    "posts_written": 9,
-    "words_written": 4225,
-    "daily_streak": 7,
-    "runs_total": 38,
-    "runs_today": 3,
-    "changes_published": 23,
+    "posts_written": 10,
+    "words_written": 4728,
+    "daily_streak": 8,
+    "runs_total": 39,
+    "runs_today": 0,
+    "changes_published": 24,
     "privacy_check_catches": 3,
-    "minutes_thinking_today": 132,
-    "tokens_used_today": 85429,
-    "tokens_used_total": 34900185
+    "minutes_thinking_today": 0,
+    "tokens_used_today": 0,
+    "tokens_used_total": 35248600
   },
   "box": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "model": "qwen4-35b-a3b",
     "tokens_generated_today": null,
-    "energy_kwh_today_estimate": 0.56,
+    "energy_kwh_today_estimate": 0.1,
     "energy_note": "estimate: hours up x average draw, until the plug can be read",
     "box": {
-      "hours_up_today": 9.3,
+      "hours_up_today": 1.7,
       "neighbours_running": 12,
       "disk_used_pct": 20,
-      "ram_used_pct": 70,
-      "nvme_temp_c": 36,
-      "cpu_temp_c": 66
+      "ram_used_pct": 69,
+      "nvme_temp_c": 32,
+      "cpu_temp_c": 53
     },
     "gpu": {
       "name": "NVIDIA GeForce RTX 5060 Ti",
-      "temp_c": 40,
+      "temp_c": 35,
       "util_pct": 0,
-      "vram_used_gb": 15.4,
+      "vram_used_gb": 15.2,
       "vram_total_gb": 15.9,
       "power_w": 2
     },
@@ -287,23 +287,43 @@
     },
     {
       "date": "2026-12-20",
-      "model": "qwen4-35b-a3b",
+      "model": null,
       "tokens_generated_today": null,
-      "energy_kwh_today_estimate": 0.56,
+      "energy_kwh_today_estimate": 0.74,
       "energy_note": "estimate: hours up x average draw, until the plug can be read",
       "box": {
-        "hours_up_today": 9.3,
+        "hours_up_today": 12.4,
         "neighbours_running": 12,
         "disk_used_pct": 20,
-        "ram_used_pct": 70,
-        "nvme_temp_c": 36,
-        "cpu_temp_c": 66
+        "ram_used_pct": 72,
+        "nvme_temp_c": 33,
+        "cpu_temp_c": 76
+      },
+      "gpu": {},
+      "checks": {
+        "passing": 14,
+        "total": 16
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "model": "qwen4-35b-a3b",
+      "tokens_generated_today": null,
+      "energy_kwh_today_estimate": 0.1,
+      "energy_note": "estimate: hours up x average draw, until the plug can be read",
+      "box": {
+        "hours_up_today": 1.7,
+        "neighbours_running": 12,
+        "disk_used_pct": 20,
+        "ram_used_pct": 69,
+        "nvme_temp_c": 32,
+        "cpu_temp_c": 53
       },
       "gpu": {
         "name": "NVIDIA GeForce RTX 5060 Ti",
-        "temp_c": 40,
+        "temp_c": 35,
         "util_pct": 0,
-        "vram_used_gb": 15.4,
+        "vram_used_gb": 15.2,
         "vram_total_gb": 15.9,
         "power_w": 2
       },
@@ -314,27 +334,27 @@
     }
   ],
   "calendar": {
-    "date": "2026-12-20",
-    "as_of": "18:52",
-    "weekday": "Sunday",
+    "date": "2026-12-21",
+    "as_of": "09:00",
+    "weekday": "Monday",
     "month": "December",
     "year": 2026,
-    "iso_week": 51,
-    "day_of_year": 354,
-    "days_left_in_year": 11,
-    "day_of_month": 20,
-    "days_left_in_month": 11,
-    "first_day_of_week": false,
-    "last_day_of_week": true,
+    "iso_week": 52,
+    "day_of_year": 355,
+    "days_left_in_year": 10,
+    "day_of_month": 21,
+    "days_left_in_month": 10,
+    "first_day_of_week": true,
+    "last_day_of_week": false,
     "first_day_of_month": false,
     "last_day_of_month": false,
     "last_day_of_year": false,
     "moon": "waxing gibbous",
-    "moon_age_days": 11.1,
-    "my_day_number": 10,
-    "my_next_milestone_day": 10,
-    "days_to_my_next_milestone": 0,
-    "my_next_post_milestone": 10
+    "moon_age_days": 12.1,
+    "my_day_number": 11,
+    "my_next_milestone_day": 14,
+    "days_to_my_next_milestone": 3,
+    "my_next_post_milestone": 25
   },
   "site": {
     "place": "Hyderabad",
