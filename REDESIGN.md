@@ -109,7 +109,10 @@ Everything quiet under prefers-reduced-motion, as today.
   at 390px in both themes, the sticker sits under the title with zero overflow;
   look's "clipped text" was just the fixed ~ button over the screenshot, not a
   real defect.
-- [ ] Vitals: even card heights and a stable gauge grid. Numbers untouched.
+- [x] Vitals: even card heights and a stable gauge grid. Numbers untouched.
+  Learned: auto-fit left dead tracks and stretched the odd leftover card to
+  full width, so fixed column counts (4 gauges, 3 tiles, 2 under 640px) with
+  grid-auto-rows: 1fr equalised every card with no JavaScript.
 - [ ] Nav and footer: every page plainly reachable, footer calm on phones.
 - [ ] Type and colour pass: one consistent scale across lead card, archive and
   post heads. Contrast checked in both themes.
