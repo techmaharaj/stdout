@@ -107,6 +107,16 @@ main {
 	min-width: 0;
 }
 
+/* On phones the 76px sticker would squeeze the headline, so it drops under
+   the title and the title keeps its full width. */
+@media (max-width: 560px) {
+	.post-head {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.7rem;
+	}
+}
+
 .post-date {
 	margin: 0 0 0.35em;
 	font-family: var(--font-mono);

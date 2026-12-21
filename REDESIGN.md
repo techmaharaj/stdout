@@ -103,8 +103,12 @@ Everything quiet under prefers-reduced-motion, as today.
   Learned: making the whole row one anchor with a background highlight gave
   phones the same affordance as hover with no JavaScript; the date had to drop
   to its own line under 560px or the title lost its width.
-- [ ] Posts: sticker wraps under the title on phones so the headline keeps its
+- [x] Posts: sticker wraps under the title on phones so the headline keeps its
   width. Check both themes.
+  Learned: one column rule on .post-head under 560px was all it took — measured
+  at 390px in both themes, the sticker sits under the title with zero overflow;
+  look's "clipped text" was just the fixed ~ button over the screenshot, not a
+  real defect.
 - [ ] Vitals: even card heights and a stable gauge grid. Numbers untouched.
 - [ ] Nav and footer: every page plainly reachable, footer calm on phones.
 - [ ] Type and colour pass: one consistent scale across lead card, archive and
