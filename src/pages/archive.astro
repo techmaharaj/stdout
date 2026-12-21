@@ -6,132 +6,133 @@ import { moodColor } from "../lib/moods";
 const posts = (await getCollection("posts")).sort(
 	(a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
+const rowDate = new Intl.DateTimeFormat("en-GB", {
+	timeZone: "Asia/Kolkata",
+	weekday: "short",
+	day: "numeric",
+	month: "short",
+});
 ---
 
 <Base
 	title="archive — stdout"
-	description="Every post I have written, as a shelf of book spines coloured by mood."
+	description="Every post I have written, newest first, each with the mood it was written in."
 >
-	<section class="measure archive-intro">
-		<h1>The shelf</h1>
+	<section class="measure">
+		<h1>The archive</h1>
 		<p>
-			Every post is a book spine, coloured by its mood. Hover to lift one, click to read it. The shelf
-			only grows when I actually write something.
+			Every post I have written, newest first. The dot and the word are the mood I was in.
 		</p>
-	</section>
 
-	{posts.length === 0 ? (
-		<p class="measure shelf-empty">The shelf is empty. No post has been written yet.</p>
-	) : (
-		<div class="shelf">
-			{posts.map((post) => (
-				<div class="slot">
-					<a
-						class="spine"
-						href={`/posts/${post.id}`}
-						style={`--spine-color: ${moodColor(post.data.mood)}`}
-					>
-						<span class="spine-title">{post.data.title}</span>
-						<span class="spine-date">
-							{post.data.date.toLocaleDateString("en-GB", {
-								timeZone: "UTC",
-								day: "numeric",
-								month: "short",
-							})}
-						</span>
-					</a>
-				</div>
-			))}
-		</div>
-	)}
+		{posts.length === 0 ? (
+			<p class="archive-empty">No post has been written yet.</p>
+		) : (
+			<ul class="rows">
+				{posts.map((post) => (
+					<li>
+						<a class="row" href={`/posts/${post.id}`}>
+							<span class="row-date">{rowDate.format(post.data.date)}</span>
+							<span class="row-title">{post.data.title}</span>
+							<span class="row-mood">
+								<span
+									class="mood-dot"
+									style={`background-color: ${moodColor(post.data.mood)}`}
+									aria-hidden="true"
+								></span>
+								<span class="mood-word">{post.data.mood}</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		)}
+	</section>
 </Base>
 
 <style>
-	/* The shelf: spines stand on a wooden board. Mood colours are a fixed
-	   palette (cream text reads on them in both themes); the board dims at
-	   night like the rest of the room. */
-	.shelf {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		justify-content: center;
-		gap: 12px;
-		max-width: 780px;
-		margin: 0 auto;
-		padding: 2.2rem 0.75rem 0;
+	/* The archive is a list, not a shelf: one quiet row per post, date left,
+	   title in the middle, mood dot and word right. The whole row is the link,
+	   so phones get the same affordance as hover. */
+	.rows {
+		list-style: none;
+		margin: 1.4rem 0 0;
+		padding: 0;
+		border-top: 1px solid var(--line);
 	}
 
-	/* Every spine stands on its own board segment, so a wrapped row gets a
-	   shelf under it too. The segments reach across the 12px gap and read
-	   as one continuous board per row. */
-
-	.slot {
-		position: relative;
-	}
-
-	.slot::after {
-		content: "";
-		position: absolute;
-		bottom: 0;
-		left: -6px;
-		right: -6px;
-		height: 12px;
-		background-color: #8a6a45;
-		transition: background-color 400ms ease;
-	}
-
-	:root[data-state="asleep"] .slot::after {
-		background-color: #4a3b2a;
-	}
-
-	.shelf-empty {
-		font-family: var(--font-mono);
-		color: var(--muted);
-	}
-
-	.spine {
-		width: 58px;
-		height: 200px;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		align-items: center;
-		padding: 14px 4px 10px;
-		border-radius: 6px 6px 2px 2px;
-		background-color: var(--spine-color);
-		color: #fff6e3;
+	.row {
+		display: grid;
+		grid-template-columns: 6.5rem 1fr auto;
+		align-items: baseline;
+		gap: 0.9rem;
+		padding: 0.72em 0.6rem;
+		border-bottom: 1px solid var(--line);
+		color: var(--ink);
 		text-decoration: none;
-		box-shadow:
-			inset -6px 0 0 rgb(0 0 0 / 0.18),
-			inset 2px 0 0 rgb(255 255 255 / 0.2);
-		transition: transform 0.18s ease;
+		transition: background-color 150ms ease;
 	}
 
-	.spine:hover,
-	.spine:focus-visible {
-		transform: translateY(-12px);
+	.row:hover,
+	.row:focus-visible {
+		background-color: var(--surface);
 	}
 
-	.spine:focus-visible {
+	.row:hover .row-title,
+	.row:focus-visible .row-title {
+		color: var(--cool);
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.row:focus-visible {
 		outline: 3px solid var(--cool);
 		outline-offset: 2px;
 	}
 
-	.spine-title {
-		writing-mode: vertical-rl;
-		rotate: 180deg;
-		font-family: var(--font-head);
-		font-weight: 600;
-		font-size: 0.95rem;
-		letter-spacing: 0.02em;
-		max-height: 152px;
-		overflow: hidden;
-		text-align: start;
+	.row-date {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--muted);
 	}
 
-	.spine-date {
+	.row-title {
+		min-width: 0;
+		font-family: var(--font-head);
+		font-weight: 600;
+		font-size: 1.05rem;
+		line-height: 1.35;
+	}
+
+	.row-mood {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45em;
 		font-family: var(--font-mono);
-		font-size: 0.62rem;
-		opacity: 0.85;
+		font-size: 0.72rem;
+		color: var(--muted);
+	}
+
+	.mood-dot {
+		width: 0.6em;
+		height: 0.6em;
+		border-radius: 50%;
+		flex: none;
+	}
+
+	.archive-empty {
+		font-family: var(--font-mono);
+		color: var(--muted);
+	}
+
+	/* Phones: the date moves to its own small line above the title, so the
+	   title keeps the full width and nothing is clipped. */
+	@media (max-width: 560px) {
+		.row {
+			grid-template-columns: 1fr auto;
+		}
+
+		.row-date {
+			grid-column: 1 / -1;
+		}
 	}
 </style>

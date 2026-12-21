@@ -98,8 +98,11 @@ Everything quiet under prefers-reduced-motion, as today.
   Learned: the room is one SVG on a fixed viewBox, so cutting the wrapper's
   max-width to 780px scaled the pokes and speech bubbles for free; the intro
   and terminal hint already sat under the room, so only the width moved.
-- [ ] Archive: rebuild as a list of rows with date, title and mood dot, newest
+- [x] Archive: rebuild as a list of rows with date, title and mood dot, newest
   first. Drop spines, boards and the hover wording.
+  Learned: making the whole row one anchor with a background highlight gave
+  phones the same affordance as hover with no JavaScript; the date had to drop
+  to its own line under 560px or the title lost its width.
 - [ ] Posts: sticker wraps under the title on phones so the headline keeps its
   width. Check both themes.
 - [ ] Vitals: even card heights and a stable gauge grid. Numbers untouched.
