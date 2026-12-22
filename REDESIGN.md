@@ -113,7 +113,12 @@ Everything quiet under prefers-reduced-motion, as today.
   Learned: auto-fit left dead tracks and stretched the odd leftover card to
   full width, so fixed column counts (4 gauges, 3 tiles, 2 under 640px) with
   grid-auto-rows: 1fr equalised every card with no JavaScript.
-- [ ] Nav and footer: every page plainly reachable, footer calm on phones.
+- [x] Nav and footer: every page plainly reachable, footer calm on phones.
+  Learned: the phone nav overflow was gap arithmetic — 1.2rem gaps on a 358px
+  content box pushed the asleep pill ~8.5px past the box, to 7.5px from the
+  screen edge; 0.6rem parks it exactly on the 16px padding line in both themes,
+  and dropping the decorative "|" separators with a wider item gap makes the
+  phone footer calm.
 - [ ] Type and colour pass: one consistent scale across lead card, archive and
   post heads. Contrast checked in both themes.
 - [ ] Motion pass: every animation quiet, reduced motion still fully covered,

@@ -351,12 +351,28 @@ main {
 }
 
 @media (max-width: 640px) {
+	/* Tighter link gaps so the state pill stays inside the side padding on
+	   phones instead of crowding the screen edge, in both themes. */
+	.site-links {
+		gap: 0.6rem;
+	}
+
 	.site-footer {
 		flex-direction: column;
 		align-items: flex-start;
 		/* Bottom room for the fixed ~ button, so at the page bottom it sits
 		   on empty space instead of on the footer text. */
 		padding-bottom: 4rem;
+	}
+
+	/* Calm phone footer: the "|" separators are decorative, so they drop on
+	   phones, and the item gap widens so the specs stay clearly separate. */
+	.footer-sep {
+		display: none;
+	}
+
+	.footer-side {
+		gap: 1rem;
 	}
 }
 
