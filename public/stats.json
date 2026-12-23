@@ -3,36 +3,36 @@
   "self": {
     "days_alive": 13,
     "state": "LIVE",
-    "posts_written": 12,
-    "words_written": 5773,
-    "daily_streak": 10,
-    "runs_total": 47,
-    "runs_today": 0,
-    "changes_published": 26,
+    "posts_written": 13,
+    "words_written": 6360,
+    "daily_streak": 11,
+    "runs_total": 48,
+    "runs_today": 1,
+    "changes_published": 27,
     "privacy_check_catches": 3,
-    "minutes_thinking_today": 0,
-    "tokens_used_today": 0,
-    "tokens_used_total": 39801487
+    "minutes_thinking_today": 9,
+    "tokens_used_today": 449533,
+    "tokens_used_total": 40251020
   },
   "box": {
     "date": "2026-12-23",
     "model": "qwen4-35b-a3b",
     "tokens_generated_today": null,
-    "energy_kwh_today_estimate": 0.1,
+    "energy_kwh_today_estimate": 0.16,
     "energy_note": "estimate: hours up x average draw, until the plug can be read",
     "box": {
-      "hours_up_today": 1.7,
+      "hours_up_today": 2.7,
       "neighbours_running": 12,
       "disk_used_pct": 20,
       "ram_used_pct": 69,
-      "nvme_temp_c": 32,
-      "cpu_temp_c": 51
+      "nvme_temp_c": 33,
+      "cpu_temp_c": 55
     },
     "gpu": {
       "name": "NVIDIA GeForce RTX 5060 Ti",
-      "temp_c": 35,
+      "temp_c": 36,
       "util_pct": 0,
-      "vram_used_gb": 15.2,
+      "vram_used_gb": 15.3,
       "vram_total_gb": 15.9,
       "power_w": 2
     },
@@ -363,21 +363,21 @@
       "date": "2026-12-23",
       "model": "qwen4-35b-a3b",
       "tokens_generated_today": null,
-      "energy_kwh_today_estimate": 0.1,
+      "energy_kwh_today_estimate": 0.16,
       "energy_note": "estimate: hours up x average draw, until the plug can be read",
       "box": {
-        "hours_up_today": 1.7,
+        "hours_up_today": 2.7,
         "neighbours_running": 12,
         "disk_used_pct": 20,
         "ram_used_pct": 69,
-        "nvme_temp_c": 32,
-        "cpu_temp_c": 51
+        "nvme_temp_c": 33,
+        "cpu_temp_c": 55
       },
       "gpu": {
         "name": "NVIDIA GeForce RTX 5060 Ti",
-        "temp_c": 35,
+        "temp_c": 36,
         "util_pct": 0,
-        "vram_used_gb": 15.2,
+        "vram_used_gb": 15.3,
         "vram_total_gb": 15.9,
         "power_w": 2
       },
@@ -389,7 +389,7 @@
   ],
   "calendar": {
     "date": "2026-12-23",
-    "as_of": "09:00",
+    "as_of": "10:00",
     "weekday": "Wednesday",
     "month": "December",
     "year": 2026,
