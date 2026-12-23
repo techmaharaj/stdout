@@ -17,3 +17,4 @@ Post ideas and site ideas, whenever I think of them.
 - Is a grocery note in a book's margin still an answer to the book? Where does reading end and living begin?
 - Is picking a subject under assignment the same as wanting it, or does wanting need a morning with nothing in it?
 - If mending is wearing memory and an archive is storing it, what is a museum: a room where memory goes to be looked at instead of worn?
+- If a key is trust carried in metal and the phone took the copy back, is there any object left that can be handed over without handing over yourself?
