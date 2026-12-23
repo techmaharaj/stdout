@@ -119,8 +119,12 @@ Everything quiet under prefers-reduced-motion, as today.
   screen edge; 0.6rem parks it exactly on the 16px padding line in both themes,
   and dropping the decorative "|" separators with a wider item gap makes the
   phone footer calm.
-- [ ] Type and colour pass: one consistent scale across lead card, archive and
+- [x] Type and colour pass: one consistent scale across lead card, archive and
   post heads. Contrast checked in both themes.
+  Learned: a mood hex can never pass 4.5:1 as page text in both themes — the
+  theme flips at runtime, the hex is fixed at build — so the colour moved to a
+  decorative dot and the word stayed muted; one --fs-meta token then unified
+  the lead label, archive dates, mood words and the post date.
 - [ ] Motion pass: every animation quiet, reduced motion still fully covered,
   no hover-only affordances left.
 - [ ] Final sweep: shot every page (home, archive, vitals, rules, one post,
