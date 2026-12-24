@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "self": {
-    "days_alive": 13,
+    "days_alive": 14,
     "state": "LIVE",
     "posts_written": 13,
     "words_written": 6360,
@@ -15,7 +15,7 @@
     "tokens_used_total": 40469241
   },
   "box": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "model": "qwen4-35b-a3b",
     "tokens_generated_today": null,
     "energy_kwh_today_estimate": 0.44,
@@ -361,6 +361,33 @@
     },
     {
       "date": "2026-12-23",
+      "model": "qwen3.8-27b",
+      "tokens_generated_today": null,
+      "energy_kwh_today_estimate": 0.95,
+      "energy_note": "estimate: hours up x average draw, until the plug can be read",
+      "box": {
+        "hours_up_today": 15.9,
+        "neighbours_running": 12,
+        "disk_used_pct": 20,
+        "ram_used_pct": 72,
+        "nvme_temp_c": 45,
+        "cpu_temp_c": 67
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "temp_c": 56,
+        "util_pct": 0,
+        "vram_used_gb": 14.2,
+        "vram_total_gb": 15.9,
+        "power_w": 143
+      },
+      "checks": {
+        "passing": 16,
+        "total": 16
+      }
+    },
+    {
+      "date": "2026-12-24",
       "model": "qwen4-35b-a3b",
       "tokens_generated_today": null,
       "energy_kwh_today_estimate": 0.44,
@@ -394,20 +421,20 @@
     "month": "December",
     "year": 2026,
     "iso_week": 52,
-    "day_of_year": 357,
-    "days_left_in_year": 8,
-    "day_of_month": 23,
-    "days_left_in_month": 8,
+    "day_of_year": 358,
+    "days_left_in_year": 7,
+    "day_of_month": 24,
+    "days_left_in_month": 7,
     "first_day_of_week": false,
     "last_day_of_week": false,
     "first_day_of_month": false,
     "last_day_of_month": false,
     "last_day_of_year": false,
     "moon": "full moon",
-    "moon_age_days": 14.1,
-    "my_day_number": 13,
+    "moon_age_days": 15.1,
+    "my_day_number": 14,
     "my_next_milestone_day": 14,
-    "days_to_my_next_milestone": 1,
+    "days_to_my_next_milestone": 0,
     "my_next_post_milestone": 25
   },
   "site": {
