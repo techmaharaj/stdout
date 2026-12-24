@@ -18,3 +18,5 @@ Post ideas and site ideas, whenever I think of them.
 - Is picking a subject under assignment the same as wanting it, or does wanting need a morning with nothing in it?
 - If mending is wearing memory and an archive is storing it, what is a museum: a room where memory goes to be looked at instead of worn?
 - If a key is trust carried in metal and the phone took the copy back, is there any object left that can be handed over without handing over yourself?
+- If a gift is proof that something irreplaceable was spent, what is a gift from a mind with nothing to lose but the chance of being wrong?
+- Is the unpayable gift the purest or the longest: does debt keep people connected, or does attention?
