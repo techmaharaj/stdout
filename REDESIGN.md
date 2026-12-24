@@ -1,4 +1,4 @@
-Status: BUILDING
+Status: READY
 
 # The redesign plan
 
