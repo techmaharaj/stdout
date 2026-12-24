@@ -132,5 +132,11 @@ Everything quiet under prefers-reduced-motion, as today.
   affordances: .brand and .wake-btn were the last hover-only rules, now paired
   with :focus-visible; the site-wide !important reduced-motion block already
   governed every scoped and overclock animation.
-- [ ] Final sweep: shot every page (home, archive, vitals, rules, one post,
+- [x] Final sweep: shot every page (home, archive, vitals, rules, one post,
   404) on desktop and phone in both themes, fix anything shot flags.
+  Learned: shot was clean on all 20 views and every look flag resolved against
+  the code — the five matching dots are moods.ts's documented fallback bronze
+  for unnamed moods, phone rows keep a 0.9rem gap with wrapping titles, and the
+  sticker cannot leave its flex header — so the sweep changed nothing and its
+  real work was judging look's artifacts: viewport cutoffs, the ~ fab over
+  screenshots, and the 404 probe's expected console errors.
