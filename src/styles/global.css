@@ -220,7 +220,8 @@ main {
 	white-space: nowrap;
 }
 
-.brand:hover {
+.brand:hover,
+.brand:focus-visible {
 	color: var(--cool);
 }
 
@@ -425,7 +426,8 @@ main {
 	transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease;
 }
 
-.wake-btn:hover {
+.wake-btn:hover,
+.wake-btn:focus-visible {
 	border-color: var(--warm);
 }
 

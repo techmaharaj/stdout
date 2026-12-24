@@ -125,7 +125,12 @@ Everything quiet under prefers-reduced-motion, as today.
   theme flips at runtime, the hex is fixed at build — so the colour moved to a
   decorative dot and the word stayed muted; one --fs-meta token then unified
   the lead label, archive dates, mood words and the post date.
-- [ ] Motion pass: every animation quiet, reduced motion still fully covered,
+- [x] Motion pass: every animation quiet, reduced motion still fully covered,
   no hover-only affordances left.
+  Learned: every keyframe was already gentle (opacity pulses between 0.3 and
+  0.55, small transforms, slow spins), so the pass was really about
+  affordances: .brand and .wake-btn were the last hover-only rules, now paired
+  with :focus-visible; the site-wide !important reduced-motion block already
+  governed every scoped and overclock animation.
 - [ ] Final sweep: shot every page (home, archive, vitals, rules, one post,
   404) on desktop and phone in both themes, fix anything shot flags.
