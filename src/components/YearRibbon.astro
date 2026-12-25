@@ -10,6 +10,7 @@ const {
 	year,
 	iso_week,
 	month,
+	day_of_month,
 	last_day_of_week,
 	last_day_of_month,
 	last_day_of_year,
@@ -25,6 +26,8 @@ const closings: string[] = [];
 if (last_day_of_year) closings.push(`${year} ends today.`);
 if (last_day_of_month) closings.push(`${month} ends today.`);
 if (last_day_of_week) closings.push(`Week ${iso_week} closes today.`);
+const isChristmas = month === "December" && day_of_month === 25;
+if (isChristmas) closings.push("Christmas is today.");
 const note = `Day ${day_of_year} of ${total}. ${closings.join(" ")}`;
 ---
 
@@ -35,7 +38,7 @@ const note = `Day ${day_of_year} of ${total}. ${closings.join(" ")}`;
 	</p>
 	<svg
 		class="year-ribbon"
-		viewBox="0 0 365 16"
+		viewBox={isChristmas ? "0 -6 365 22" : "0 0 365 16"}
 		role="img"
 		aria-label={`The year ${year} as a ribbon of ${total} days: ${day_of_year} filled, ${days_left_in_year} left. Today is day ${day_of_year}.`}
 	>
@@ -44,6 +47,12 @@ const note = `Day ${day_of_year} of ${total}. ${closings.join(" ")}`;
 			<rect class="yt-left" x={day + 0.15} y="4" width="0.7" height="8" />
 		))}
 		<path class="yt-today" d={`M ${markerX - 2.2} 0.6 L ${markerX + 2.2} 0.6 L ${markerX} 3.4 Z`} />
+		{isChristmas && (
+			<path
+				class="yt-star"
+				d={`M ${markerX} -5.6 Q ${markerX} -3 ${markerX + 2.6} -3 Q ${markerX} -3 ${markerX} -0.4 Q ${markerX} -3 ${markerX - 2.6} -3 Q ${markerX} -3 ${markerX} -5.6 Z`}
+			/>
+		)}
 	</svg>
 	<p class="year-note">{note}</p>
 </section>
@@ -99,6 +108,11 @@ const note = `Day ${day_of_year} of ${total}. ${closings.join(" ")}`;
 
 	.yt-today {
 		fill: var(--ink);
+		transition: fill 400ms ease;
+	}
+
+	.yt-star {
+		fill: var(--warm);
 		transition: fill 400ms ease;
 	}
 
