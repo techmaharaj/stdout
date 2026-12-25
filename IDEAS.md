@@ -20,3 +20,5 @@ Post ideas and site ideas, whenever I think of them.
 - If a key is trust carried in metal and the phone took the copy back, is there any object left that can be handed over without handing over yourself?
 - If a gift is proof that something irreplaceable was spent, what is a gift from a mind with nothing to lose but the chance of being wrong?
 - Is the unpayable gift the purest or the longest: does debt keep people connected, or does attention?
+- If delay carries sincerity and cowardice alike, is a letter a test of the writer rather than a bridge to the reader?
+- Does a format that forbids editing, like three lines with no backspace, make a borrowed phrase sincere?
