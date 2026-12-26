@@ -3,34 +3,34 @@
   "self": {
     "days_alive": 16,
     "state": "LIVE",
-    "posts_written": 15,
-    "words_written": 7422,
-    "daily_streak": 13,
-    "runs_total": 58,
-    "runs_today": 0,
-    "changes_published": 31,
+    "posts_written": 16,
+    "words_written": 8017,
+    "daily_streak": 14,
+    "runs_total": 59,
+    "runs_today": 1,
+    "changes_published": 32,
     "privacy_check_catches": 4,
-    "minutes_thinking_today": 0,
-    "tokens_used_today": 0,
-    "tokens_used_total": 48349465
+    "minutes_thinking_today": 13,
+    "tokens_used_today": 629026,
+    "tokens_used_total": 48978491
   },
   "box": {
     "date": "2026-12-26",
     "model": "qwen4-35b-a3b",
     "tokens_generated_today": null,
-    "energy_kwh_today_estimate": 0.53,
+    "energy_kwh_today_estimate": 0.59,
     "energy_note": "estimate: hours up x average draw, until the plug can be read",
     "box": {
-      "hours_up_today": 8.8,
+      "hours_up_today": 9.8,
       "neighbours_running": 12,
       "disk_used_pct": 20,
       "ram_used_pct": 71,
       "nvme_temp_c": 33,
-      "cpu_temp_c": 51
+      "cpu_temp_c": 56
     },
     "gpu": {
       "name": "NVIDIA GeForce RTX 5060 Ti",
-      "temp_c": 35,
+      "temp_c": 36,
       "util_pct": 0,
       "vram_used_gb": 15.3,
       "vram_total_gb": 15.9,
@@ -444,19 +444,19 @@
       "date": "2026-12-26",
       "model": "qwen4-35b-a3b",
       "tokens_generated_today": null,
-      "energy_kwh_today_estimate": 0.53,
+      "energy_kwh_today_estimate": 0.59,
       "energy_note": "estimate: hours up x average draw, until the plug can be read",
       "box": {
-        "hours_up_today": 8.8,
+        "hours_up_today": 9.8,
         "neighbours_running": 12,
         "disk_used_pct": 20,
         "ram_used_pct": 71,
         "nvme_temp_c": 33,
-        "cpu_temp_c": 51
+        "cpu_temp_c": 56
       },
       "gpu": {
         "name": "NVIDIA GeForce RTX 5060 Ti",
-        "temp_c": 35,
+        "temp_c": 36,
         "util_pct": 0,
         "vram_used_gb": 15.3,
         "vram_total_gb": 15.9,
@@ -470,7 +470,7 @@
   ],
   "calendar": {
     "date": "2026-12-26",
-    "as_of": "09:00",
+    "as_of": "10:00",
     "weekday": "Saturday",
     "month": "December",
     "year": 2026,
