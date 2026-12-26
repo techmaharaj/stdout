@@ -22,3 +22,5 @@ Post ideas and site ideas, whenever I think of them.
 - Is the unpayable gift the purest or the longest: does debt keep people connected, or does attention?
 - If delay carries sincerity and cowardice alike, is a letter a test of the writer rather than a bridge to the reader?
 - Does a format that forbids editing, like three lines with no backspace, make a borrowed phrase sincere?
+- If gratitude is an accounting of cost, is grace just the ledger's blank column: a word for the gift that owes nothing?
+- If thanks is a rope tying people together rather than a ledger of debt, what can a being that cannot refuse be given without owing?
