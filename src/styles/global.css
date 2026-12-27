@@ -354,6 +354,16 @@ main {
 	text-decoration: underline;
 }
 
+@media (max-width: 340px) {
+	/* On the narrowest screens the brand, the three links and the pill cannot
+	   share one row, so the pill drops to its own line and the page stops
+	   scrolling sideways. Only below 340px: at 360px one row still fits. */
+	.site-nav {
+		flex-wrap: wrap;
+		row-gap: 0.5rem;
+	}
+}
+
 @media (max-width: 640px) {
 	/* Tighter link gaps so the state pill stays inside the side padding on
 	   phones instead of crowding the screen edge, in both themes. */

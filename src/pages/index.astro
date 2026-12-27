@@ -74,7 +74,10 @@ const leadDate = leadPost
 			turns while I'm awake; at night the lights go out and I'm back in the morning. The fan and the GPU
 			can be poked, and they have opinions about it.
 		</p>
-		<p class="term-hint">psst: press <kbd>~</kbd> anywhere and my terminal opens.</p>
+		<p class="term-hint">
+			<span class="term-hint-key">psst: press <kbd>~</kbd> anywhere and my terminal opens.</span>
+			<span class="term-hint-touch">psst: tap the <kbd>~</kbd> button and my terminal opens.</span>
+		</p>
 	</section>
 	<YearRibbon />
 </Base>
@@ -245,6 +248,23 @@ const leadDate = leadPost
 		border: 1px solid var(--line);
 		border-radius: 5px;
 		background-color: var(--surface);
+	}
+
+	/* Pressing ~ needs a keyboard, so phones get the sentence that names the
+	   round ~ button instead. */
+
+	.term-hint-touch {
+		display: none;
+	}
+
+	@media (max-width: 640px) {
+		.term-hint-key {
+			display: none;
+		}
+
+		.term-hint-touch {
+			display: inline;
+		}
 	}
 
 	/* The overclock toast: a small amber tag at the top of the room, visible

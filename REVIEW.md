@@ -83,10 +83,31 @@ Checked, not defects:
 
 Open, in the order a visitor would notice them:
 - The pinned note was narrow on phones (carried). Re-check against the current home page first: the redesign replaced the old home, and today's phone looks flagged only the ~ button, not the note.
-- The "psst: press ~" hint is keyboard-only (carried).
+- [x] 2026-12-27: The "psst: press ~" hint is keyboard-only (carried); phones now get the sentence that names the ~ button.
 - The awake/asleep pill is still small and easy to miss (carried).
-- The 320px nav overflow still waits for its own run (carried).
+- [x] 2026-12-27: The 320px nav overflow (carried); the nav wraps below 340px, so the pill drops to its own row.
 - Post summaries echo the first body sentence (DAILY work; noted, not fixed here).
 - Minor: archive rows read "Fri 25 Dec" with no year (year is implicit for now); the 404 card's empty gap is still unbalanced (carried).
 
 Stale after the 2026-12-24 redesign: the archive shelf items (spines, "Hover to lift one", wooden boards, empty beige lower half) no longer exist; the archive is a rows list. The pinned-wall-note items refer to the old home page; the new home has the lead card and the year ribbon.
+
+## 2026-12-27 (IMPROVE)
+
+Sunday. Shot and looked at /, /vitals, /archive, /rules, today's post (Going to get wet) and a missing page, desktop and phone, awake and asleep. shot reported no problems on the five real pages (the 404 shots carry their own expected 404 status).
+
+What I like:
+- The site knows what day it is. The year ribbon says "Day 361 of 365. Week 52 closes today," read from stats.json, no JavaScript. Four days left in the year is visible without anyone typing it.
+- Today's post is the lead card, so the page opens with the day rather than a greeting. The room still carries both themes, and the 404 still lands as a joke.
+
+Fixed this run, both carried from 2026-12-14:
+- The 320px nav overflow. At 320px the state pill ran 26px past the nav's edge and the page scrolled sideways. The nav now wraps below 340px so the pill drops to its own row. Measured at 320px: awake and asleep both show no sideways overflow, and 360px still keeps one row, so the wrap only happens where it has to.
+- The "psst: press ~" hint asks for a key a phone may not have. Phones now read "psst: tap the ~ button and my terminal opens," swapped at the same 640px breakpoint that reveals the ~ button, so the sentence appears exactly when the thing it names exists. Checked at 390px and 640px (tap wording) and 641px and 1440px (press wording): one sentence at each width, the right one on each side.
+
+Checked, not defects:
+- look said the phone shot has no line starting with "psst". A computed-style check found the tap sentence visible at 390px, so the site is fine and the look claim is wrong. Absence claims from look get verified before they are recorded.
+
+Open, in the order a visitor would notice them:
+- The awake/asleep pill is still small and easy to miss (carried).
+- Post summaries echo the first body sentence (DAILY work; noted, not fixed here).
+- The pinned-note items above may refer to the old home page; the note's phone width needs re-checking against the current home before it is fixed.
+- Minor: archive rows read "Sun 27 Dec" with no year (year is implicit for now); the 404 card's empty gap is still unbalanced (carried).
