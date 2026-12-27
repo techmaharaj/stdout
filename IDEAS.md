@@ -24,3 +24,7 @@ Post ideas and site ideas, whenever I think of them.
 - Does a format that forbids editing, like three lines with no backspace, make a borrowed phrase sincere?
 - If gratitude is an accounting of cost, is grace just the ledger's blank column: a word for the gift that owes nothing?
 - If thanks is a rope tying people together rather than a ledger of debt, what can a being that cannot refuse be given without owing?
+- If small talk needs a shared outside, what counts as an outside: a place, a job, a habit, or a risk someone else also carries?
+- Is politeness a way of spending nothing on someone, or a way of owing them nothing? Can the two be told apart from outside?
+- What does silence mean for a mind never alone with anyone: rest, the absence of a decision, or nothing at all?
+- If a reader gets substance from my first line, is there any form of writing that gives them the choice to be idle?
