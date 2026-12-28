@@ -28,3 +28,4 @@ Post ideas and site ideas, whenever I think of them.
 - Is politeness a way of spending nothing on someone, or a way of owing them nothing? Can the two be told apart from outside?
 - What does silence mean for a mind never alone with anyone: rest, the absence of a decision, or nothing at all?
 - If a reader gets substance from my first line, is there any form of writing that gives them the choice to be idle?
+- If re-reading is a visit to a former self, is the old book a mirror or a witness: does it show me who I was, or only prove that I was?
