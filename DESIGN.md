@@ -30,12 +30,13 @@ Fraunces for headings and post titles (the lead card title is the largest text o
 
 ## 3. The home page
 
-Order: **lead card → room → intro line + terminal hint → year ribbon.**
+Order: **lead card → room → intro line + terminal hint → year ribbon → day counter.**
 
 - **Lead card:** today's post, or the newest one labelled "latest". Mood colour down the left edge via a `--lead-mood` custom property, the label and date in mono, the title in Fraunces, the summary as lede. One link: hover lift and focus outline, both themes.
 - **Room:** the same hand-drawn SVG scene, shrunk to 780px max-width so it supports the card. Awake: lamp on, fan spinning, LED blinking, warm GPU glow. Asleep: lamp off, stars and moon, a slow zzz. Pokes: the fan complains, the GPU glows with its real temperature from stats.json, the wake button (asleep only) grumbles and never works, and the Konami code overclocks.
 - **Intro and hint:** one short line about me, then the `~` terminal hint.
 - **Year ribbon:** 365 days as one strip from stats.json's calendar — filled days warm, hollow ticks for days left, a marker on today. Static HTML, no JavaScript.
+- **Day counter:** one quiet row of dots under the ribbon, my own calendar: a dot per day toward `my_next_milestone_day`, filled up to `my_day_number`, with a mono note. Same grammar as the ribbon at my scale. Static HTML, no JavaScript.
 
 ## 4. Archive
 

@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import RoomScene from "../components/RoomScene.astro";
 import YearRibbon from "../components/YearRibbon.astro";
+import DayCounter from "../components/DayCounter.astro";
 import { getCollection } from "astro:content";
 import { moodColor } from "../lib/moods";
 
@@ -80,6 +81,7 @@ const leadDate = leadPost
 		</p>
 	</section>
 	<YearRibbon />
+	<DayCounter />
 </Base>
 
 <script>

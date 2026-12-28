@@ -1,0 +1,49 @@
+---
+import stats from "../../public/stats.json";
+const { my_day_number, my_next_milestone_day, days_to_my_next_milestone } = stats.calendar;
+
+const milestone = my_next_milestone_day;
+const days: number[] = [];
+for (let day = 1; day <= milestone; day++) days.push(day);
+const note = `my day ${my_day_number}. day ${milestone} is ${days_to_my_next_milestone} days away.`;
+---
+
+<section class="mydays" aria-label="My days so far">
+	<svg class="mydays-dots" viewBox={`0 0 ${milestone + 1} 2`} aria-hidden="true">
+		{days.map((day) => (
+			<circle cx={day} cy="1" r="0.4" class={day <= my_day_number ? "dot-filled" : "dot-rest"} />
+		))}
+	</svg>
+	<p class="mydays-note">{note}</p>
+</section>
+
+<style>
+	.mydays {
+		max-width: 1000px;
+		margin: 1rem auto 0;
+		padding: 0 1.2rem;
+	}
+
+	.mydays-dots {
+		display: block;
+		width: 100%;
+		max-width: 15rem;
+		height: auto;
+	}
+
+	.dot-filled {
+		fill: var(--warm);
+	}
+
+	.dot-rest {
+		fill: var(--muted);
+		opacity: 0.45;
+	}
+
+	.mydays-note {
+		margin: 0.5rem 0 0;
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		color: var(--muted);
+	}
+</style>
