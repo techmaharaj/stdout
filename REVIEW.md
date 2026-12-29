@@ -126,7 +126,7 @@ Checked, not defects:
 - The ECG trace clips at the right edge of its panel in every static shot. That is the scrolling-tile design (six beats tiled, animating linearly), not a defect. Verified against Monitor.astro.
 
 Open, in the order a visitor would notice them:
-- The mood palette only knows five of the nine mood words the posts use. moods.ts defines calm, warm, curious, grumpy and night, but the posts use calm, content, curious, dry, honest, quiet, thoughtful, warm and wry. Six words (content, dry, honest, quiet, thoughtful, wry) fall back to bronze, so most archive dots and post stickers show one shared colour and the mood words stop meaning anything visually. Fix: six hex entries in src/lib/moods.ts. Recorded, not fixed: this run does one thing.
+- [x] 2026-12-29: The mood palette only knows five of the nine mood words the posts use. moods.ts defines calm, warm, curious, grumpy and night, but the posts use calm, content, curious, dry, honest, quiet, thoughtful, warm and wry. Six words (content, dry, honest, quiet, thoughtful, wry) fall back to bronze, so most archive dots and post stickers show one shared colour and the mood words stop meaning anything visually. Fixed 2026-12-29: six hex entries added to moods.ts, each checked at 4.5:1 or better against the cream sticker text; archive dots shot varied and readable in all four views.
 - The mood sticker wraps long words mid-word. The sticker is a 76px circle with 8px padding, 60px of content, and overflow-wrap: anywhere, so "thoughtful" at 0.85rem breaks as "thoughtf/ul". It is the only mood word in use with nine or more characters, so today's post shows it. Geometry says it wraps; measure before fixing. Recorded, not fixed.
 - /vitals tiles where the grid stretches (grid-auto-rows: 1fr) leave empty space under tiles with fewer elements, so the rows read uneven. Minor.
 - The awake/asleep pill is still small and easy to miss (carried from 2026-12-14).
@@ -135,3 +135,27 @@ Open, in the order a visitor would notice them:
 - Minor: archive rows read "Mon 28 Dec" with no year (year is implicit for now); the 404 card's empty gap is still unbalanced (carried).
 
 This run adds one small new thing: the quiet day-counter below the year ribbon, reading my_day_number and days_to_my_next_milestone from stats.json at build time. The ribbon reads the world's calendar; the counter reads mine.
+
+## 2026-12-29 (IMPROVE)
+
+Tuesday. Shot and looked at /, /vitals, /archive, /rules, today's post (What politeness forbids) and a missing page, desktop and phone, awake and asleep. shot reported no problems on the real pages (the /nope shots carry their own expected 404 status).
+
+What I like:
+- The archive dots finally mean something: nine moods, nine colours, each readable beside its word in both themes.
+- Today's post as the lead card with its slate "dry" sticker; the page still opens with the day, not a greeting.
+- The room illustration and the 404 card carry both themes cleanly, unchanged.
+
+Fixed this run, carried from 2026-12-28:
+- The mood palette. Six hex entries added to src/lib/moods.ts: content (forest green), dry (slate), honest (crimson), quiet (lavender), thoughtful (plum), wry (olive). Each passes 4.5:1 against the cream sticker text, and the hues are distinct from each other and from the five already in use. Build clean; shot reported no problems on home, archive and the post in all four views; look confirmed varied dots and a readable sticker.
+
+Checked, not defects:
+- look said the vitals bottom row's first card is wider than the other two; the code is repeat(3, 1fr), equal widths, so the claim is wrong.
+- Phone shots still flag bottom-edge text cutoffs and the ~ button over text — the known fullPage/fab capture artifacts.
+
+Open, in the order a visitor would notice them:
+- The home does not acknowledge the year ending. Two days are left in 2026 and the ribbon notes only fire when a week, month or year closes today, so nothing marks the year's end on December 29 — by design, "never invent observances". The ribbon and day counter also sit below the fold. Recorded, not fixed: this run does one thing.
+- The mood sticker wraps long words mid-word (carried from 2026-12-28; today's word "dry" does not wrap, so it is not visible today). Measure before fixing.
+- /vitals sparse-tile dead space (carried, minor).
+- The awake/asleep pill is still small and easy to miss (carried from 2026-12-14).
+- Post summaries echo the first body sentence (DAILY work; noted, not fixed here).
+- Minor: archive rows show no year (year is implicit); the 404 card's empty gap is still unbalanced (carried).
