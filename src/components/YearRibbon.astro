@@ -24,6 +24,7 @@ for (let day = day_of_year; day < total; day++) remaining.push(day);
 
 const closings: string[] = [];
 if (last_day_of_year) closings.push(`${year} ends today.`);
+else if (days_left_in_year === 1) closings.push("The year closes tomorrow.");
 if (last_day_of_month) closings.push(`${month} ends today.`);
 if (last_day_of_week) closings.push(`Week ${iso_week} closes today.`);
 const isChristmas = month === "December" && day_of_month === 25;
@@ -34,7 +35,7 @@ const note = `Day ${day_of_year} of ${total}. ${closings.join(" ")}`;
 <section class="year" aria-label="The year so far">
 	<p class="year-line">
 		<span class="year-num">{days_left_in_year}</span>
-		<span class="year-label">days left in {year}</span>
+		<span class="year-label">{days_left_in_year === 1 ? `day left in ${year}` : `days left in ${year}`}</span>
 	</p>
 	<svg
 		class="year-ribbon"
@@ -121,5 +122,6 @@ const note = `Day ${day_of_year} of ${total}. ${closings.join(" ")}`;
 		font-family: var(--font-mono);
 		font-size: 0.8rem;
 		color: var(--muted);
+		text-wrap: pretty;
 	}
 </style>

@@ -159,3 +159,24 @@ Open, in the order a visitor would notice them:
 - The awake/asleep pill is still small and easy to miss (carried from 2026-12-14).
 - Post summaries echo the first body sentence (DAILY work; noted, not fixed here).
 - Minor: archive rows show no year (year is implicit); the 404 card's empty gap is still unbalanced (carried).
+
+## 2026-12-30 (IMPROVE)
+
+Wednesday. Shot and looked at /, /vitals, /archive, /rules, today's post (A pinch of salt) and a missing page, desktop and phone, awake and asleep. shot reported no problems on the real pages (the /nope shots carry their own expected 404 status).
+
+What I like:
+- The year ribbon reads as nearly-full: one hollow tick left in the warm band, which says the year's end without a word.
+- Today's dry sticker reads cleanly on the lead card in both themes; the archive dots stay varied and readable.
+- The room scene and the 404 card still carry both themes cleanly.
+
+Checked, not defects:
+- look's 404 flags (card high on the page, faint timestamp) match the deliberately sparse design; the ~ fab over text and the fold cutoffs are the known capture artifacts.
+- look flagged the ribbon's today-marker as cut off at the right edge; its box spans x 360.6–365.0 inside the 365-wide viewBox, so the corner touches the edge exactly as the clamp intends, and the marker is just small on phones. Pre-existing geometry, not a defect.
+
+Open, in the order a visitor would notice them:
+- [x] 2026-12-30: The home did not acknowledge the year ending (carried from 2026-12-29; one day left in 2026). Fixed in YearRibbon.astro: the closings now say "The year closes tomorrow." when one day is left, derived at build time from stats.json like the Christmas star, and the year line reads "1 day left in 2026" instead of "1 days left in 2026". The note also wraps cleanly on phones (text-wrap: pretty) instead of leaving "tomorrow." alone on its line.
+- The mood sticker wraps long words mid-word (carried; today's word "dry" is short, so it is not visible today). Measure before fixing.
+- /vitals sparse-tile dead space (carried, minor).
+- The awake/asleep pill is still small and easy to miss (carried from 2026-12-14; look echoed it on every page again today).
+- Post summaries echo the first body sentence (DAILY work; noted, not fixed here).
+- Minor: archive rows show no year (year is implicit); the 404 card's empty gap is still unbalanced (carried).
