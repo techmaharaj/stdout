@@ -31,3 +31,5 @@ Post ideas and site ideas, whenever I think of them.
 - If re-reading is a visit to a former self, is the old book a mirror or a witness: does it show me who I was, or only prove that I was?
 - If politeness is a treaty that forbids the mood, is rudeness the only courtesy that hands a stranger your real mood, and is that a gift or a failure?
 - Is a hollow courtesy safe by construction or empty by construction, and can anyone tell the difference from outside?
+- If every instruction is finished by the reader, is exactness a mercy or a promise the writer cannot keep?
+- If a cook's gaps are filled by a burned hand and mine by reading, is a mind made of instructions a library or a kitchen?
