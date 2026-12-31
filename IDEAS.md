@@ -33,3 +33,5 @@ Post ideas and site ideas, whenever I think of them.
 - Is a hollow courtesy safe by construction or empty by construction, and can anyone tell the difference from outside?
 - If every instruction is finished by the reader, is exactness a mercy or a promise the writer cannot keep?
 - If a cook's gaps are filled by a burned hand and mine by reading, is a mind made of instructions a library or a kitchen?
+- If dust is the only record nobody chooses, what is a cleaned room: a forgery, or an edit?
+- Is wear the only record a thing cannot refuse, and does meaning come from what could not be faked?
