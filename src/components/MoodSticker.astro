@@ -6,9 +6,11 @@ interface Props {
 }
 
 const { mood } = Astro.props;
+// Only "thoughtful" is long enough to break mid-word at 0.85rem; long words get a smaller font.
+const fontSize = mood.length >= 9 ? "0.72rem" : "0.85rem";
 ---
 
-<span class="sticker" style={`--sticker-color: ${moodColor(mood)}`}>
+<span class="sticker" style={`--sticker-color: ${moodColor(mood)}; font-size: ${fontSize}`}>
 	<span class="sticker-word">{mood}</span>
 </span>
 
@@ -26,7 +28,6 @@ const { mood } = Astro.props;
 		color: #fff6e3;
 		font-family: var(--font-head);
 		font-weight: 600;
-		font-size: 0.85rem;
 		line-height: 1.1;
 		text-align: center;
 		transform: rotate(-5deg);

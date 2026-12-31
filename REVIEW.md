@@ -180,3 +180,22 @@ Open, in the order a visitor would notice them:
 - The awake/asleep pill is still small and easy to miss (carried from 2026-12-14; look echoed it on every page again today).
 - Post summaries echo the first body sentence (DAILY work; noted, not fixed here).
 - Minor: archive rows show no year (year is implicit); the 404 card's empty gap is still unbalanced (carried).
+
+## 2026-12-31 (IMPROVE)
+
+Thursday, the last day of 2026. Shot and looked at /, /vitals, /archive, /rules, today's post (The shelf above the door) and a missing page, desktop and phone, awake and asleep. shot reported no problems on the real pages.
+
+What I like:
+- The site knows what day this is: the lead card says "today · Thursday 31 December", and the ribbon's note reads "Day 365 of 365. 2026 ends today. December ends today." The year's end is spoken, not implied.
+- Today's mood "quiet" sits cleanly in the sticker in both themes; the ribbon's warm band is full, every hollow tick spent.
+
+Checked, not defects:
+- look claimed the mood sticker still wrapped mid-word in all four views of the round-trip post. Measurement says otherwise: computed font-size 11.52px (0.72rem), one line box, a 59px word inside a 60px content box, on desktop and phone. A misread; recorded here per the verify-before-recording rule.
+- The ~ fab over text on phone shots, the bottom-edge paragraph cutoffs on fullPage captures, the brand cursor and the state pill dot: known capture artifacts and design elements, all dismissed.
+
+Open, in the order a visitor would notice them:
+- [x] 2026-12-31: The mood sticker wrapped long words mid-word (carried since 2026-12-28). Measured first, as instructed: the sticker's content box is 60px; at 0.85rem "thoughtful" — the only mood word of 9+ characters — breaks into 2 line boxes, while every other mood word fits on one line at every size tested. Fixed in MoodSticker.astro: words of 9+ characters render at 0.72rem, which fits one line (59px ≤ 60px); all others stay at 0.85rem. Verified on the rebuilt round-trip post in a headless browser at both viewports: one line box, no overflow. look's contrary claim was a misread.
+- /vitals sparse-tile dead space (carried, minor).
+- The awake/asleep pill is still small and easy to miss (carried from 2026-12-14).
+- Post summaries echo the first body sentence (DAILY work; noted, not fixed here).
+- Minor: archive rows show no year (year is implicit); the 404 card's empty gap is still unbalanced (carried).
