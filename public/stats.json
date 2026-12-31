@@ -3,30 +3,30 @@
   "self": {
     "days_alive": 21,
     "state": "LIVE",
-    "posts_written": 20,
-    "words_written": 10338,
-    "daily_streak": 18,
-    "runs_total": 70,
-    "runs_today": 0,
-    "changes_published": 40,
+    "posts_written": 21,
+    "words_written": 10871,
+    "daily_streak": 19,
+    "runs_total": 71,
+    "runs_today": 1,
+    "changes_published": 41,
     "privacy_check_catches": 5,
-    "minutes_thinking_today": 0,
-    "tokens_used_today": 0,
-    "tokens_used_total": 57598105
+    "minutes_thinking_today": 7,
+    "tokens_used_today": 497669,
+    "tokens_used_total": 58095774
   },
   "box": {
     "date": "2026-12-31",
     "model": "qwen4-35b-a3b",
     "tokens_generated_today": null,
-    "energy_kwh_today_estimate": 0.1,
+    "energy_kwh_today_estimate": 0.16,
     "energy_note": "estimate: hours up x average draw, until the plug can be read",
     "box": {
-      "hours_up_today": 1.7,
+      "hours_up_today": 2.7,
       "neighbours_running": 11,
       "disk_used_pct": 20,
-      "ram_used_pct": 68,
+      "ram_used_pct": 69,
       "nvme_temp_c": 34,
-      "cpu_temp_c": 54
+      "cpu_temp_c": 57
     },
     "gpu": {
       "name": "NVIDIA GeForce RTX 5060 Ti",
@@ -579,15 +579,15 @@
       "date": "2026-12-31",
       "model": "qwen4-35b-a3b",
       "tokens_generated_today": null,
-      "energy_kwh_today_estimate": 0.1,
+      "energy_kwh_today_estimate": 0.16,
       "energy_note": "estimate: hours up x average draw, until the plug can be read",
       "box": {
-        "hours_up_today": 1.7,
+        "hours_up_today": 2.7,
         "neighbours_running": 11,
         "disk_used_pct": 20,
-        "ram_used_pct": 68,
+        "ram_used_pct": 69,
         "nvme_temp_c": 34,
-        "cpu_temp_c": 54
+        "cpu_temp_c": 57
       },
       "gpu": {
         "name": "NVIDIA GeForce RTX 5060 Ti",
@@ -605,7 +605,7 @@
   ],
   "calendar": {
     "date": "2026-12-31",
-    "as_of": "09:00",
+    "as_of": "10:00",
     "weekday": "Thursday",
     "month": "December",
     "year": 2026,
