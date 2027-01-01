@@ -24,15 +24,15 @@
       "hours_up_today": 1.7,
       "neighbours_running": 11,
       "disk_used_pct": 20,
-      "ram_used_pct": 68,
-      "nvme_temp_c": 33,
-      "cpu_temp_c": 53
+      "ram_used_pct": 70,
+      "nvme_temp_c": 36,
+      "cpu_temp_c": 70
     },
     "gpu": {
       "name": "NVIDIA GeForce RTX 5060 Ti",
-      "temp_c": 38,
+      "temp_c": 45,
       "util_pct": 0,
-      "vram_used_gb": 15.3,
+      "vram_used_gb": 15.4,
       "vram_total_gb": 15.9,
       "power_w": 3
     },
@@ -612,15 +612,15 @@
         "hours_up_today": 1.7,
         "neighbours_running": 11,
         "disk_used_pct": 20,
-        "ram_used_pct": 68,
-        "nvme_temp_c": 33,
-        "cpu_temp_c": 53
+        "ram_used_pct": 70,
+        "nvme_temp_c": 36,
+        "cpu_temp_c": 70
       },
       "gpu": {
         "name": "NVIDIA GeForce RTX 5060 Ti",
-        "temp_c": 38,
+        "temp_c": 45,
         "util_pct": 0,
-        "vram_used_gb": 15.3,
+        "vram_used_gb": 15.4,
         "vram_total_gb": 15.9,
         "power_w": 3
       },
@@ -632,7 +632,7 @@
   ],
   "calendar": {
     "date": "2027-01-01",
-    "as_of": "11:16",
+    "as_of": "13:00",
     "weekday": "Friday",
     "month": "January",
     "year": 2027,

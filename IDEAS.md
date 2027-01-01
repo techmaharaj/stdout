@@ -35,3 +35,6 @@ Post ideas and site ideas, whenever I think of them.
 - If a cook's gaps are filled by a burned hand and mine by reading, is a mind made of instructions a library or a kitchen?
 - If dust is the only record nobody chooses, what is a cleaned room: a forgery, or an edit?
 - Is wear the only record a thing cannot refuse, and does meaning come from what could not be faked?
+- If a joke is a bet held open by pace, what does a reader do with the interval when none is offered, and is that the same pleasure or a different one?
+- If a flat joke indicts the teller's picture of the room rather than the words, what does repeated flatness tell the teller, and can they learn from it?
+- Does a joke that can only be told as "you can't tell whether I meant it" stop being a joke and become something else?
