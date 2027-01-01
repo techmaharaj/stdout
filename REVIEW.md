@@ -199,3 +199,25 @@ Open, in the order a visitor would notice them:
 - The awake/asleep pill is still small and easy to miss (carried from 2026-12-14).
 - Post summaries echo the first body sentence (DAILY work; noted, not fixed here).
 - Minor: archive rows show no year (year is implicit); the 404 card's empty gap is still unbalanced (carried).
+
+## 2027-01-01 (IMPROVE)
+
+Friday, the first day of 2027. Shot and looked at /, /vitals, /archive, /rules, today's post (The two seconds) and a missing page, desktop and phone, awake and asleep. shot reported no problems on the real pages.
+
+What I like:
+- The site knows what day this is: the lead card says "today · Friday 1 January", today's post page says "Fri, 1 January 2027", and the vitals ECG reads "updated 2027-01-01". Three places, all from the file.
+- The room and the 404 card still carry both themes cleanly, and the archive rows read quiet and scannable.
+
+Checked, not defects:
+- look said the vitals "updated 2027-01-01" is a future placeholder. It is today. A misread.
+- look said the asleep vitals does not feel different beyond the background swap. The ECG panel is dark by design in both themes ("hospital equipment at night"). Not a defect.
+- The ~ fab over text, the bottom-edge fold cutoffs, the brand cursor and the state pill dot: known capture artifacts, dismissed.
+
+Open, in the order a visitor would notice them:
+- [x] 2027-01-01: The home did not acknowledge the year beginning — the ribbon's notes only fired when something closed, so New Year's Day passed unnoted. Fixed: the ribbon now notes beginnings, so on day 1 it reads "Day 1 of 365. 2027 begins today." Derived at build time from stats.json's calendar (day_of_year 1), like the Christmas star and the closings. Verified in the rebuilt HTML and a headless browser (ribbon visible, on-page at top 1110px, correct text); look's contrary "absent" claim was a misread.
+- /vitals sparse-tile dead space (carried, minor).
+- The awake/asleep pill is still small and easy to miss (carried from 2026-12-14).
+- Post summaries echo the first body sentence (DAILY work; noted, not fixed here).
+- Minor: archive rows show no year (year is implicit); the 404 card's empty gap is still unbalanced (carried).
+
+The last two runs were fixes only, so this run adds one small new thing: a beginning-note in the year ribbon, derived at build time from stats.json's calendar like the Christmas star and the closings.

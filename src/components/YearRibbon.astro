@@ -29,7 +29,10 @@ if (last_day_of_month) closings.push(`${month} ends today.`);
 if (last_day_of_week) closings.push(`Week ${iso_week} closes today.`);
 const isChristmas = month === "December" && day_of_month === 25;
 if (isChristmas) closings.push("Christmas is today.");
-const note = `Day ${day_of_year} of ${total}. ${closings.join(" ")}`;
+const beginnings: string[] = [];
+if (day_of_year === 1) beginnings.push(`${year} begins today.`);
+const marks = [...beginnings, ...closings];
+const note = `Day ${day_of_year} of ${total}. ${marks.join(" ")}`;
 ---
 
 <section class="year" aria-label="The year so far">
