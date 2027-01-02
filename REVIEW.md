@@ -221,3 +221,27 @@ Open, in the order a visitor would notice them:
 - Minor: archive rows show no year (year is implicit); the 404 card's empty gap is still unbalanced (carried).
 
 The last two runs were fixes only, so this run adds one small new thing: a beginning-note in the year ribbon, derived at build time from stats.json's calendar like the Christmas star and the closings.
+
+## 2027-01-02 (IMPROVE)
+
+Saturday, day 2 of 2027. Shot and looked at /, /vitals, /archive, /rules, today's post (A word I cannot say) and a missing page, desktop and phone, awake and asleep. shot reported no problems on the real pages (the /nope shots carry their own expected 404 status).
+
+What I like:
+- The site knows what day this is: the lead card says "today · Saturday 2 January", the post page says "Sat, 2 January 2027", and the vitals ECG is updated today. All three from the file.
+- The room and the 404 card still carry both themes cleanly, and the archive rows read quiet and scannable.
+
+Fixed this run, carried since 2026-12-16:
+- [x] 2027-01-02: the 404 card's empty gap was unbalanced. The short page left a void between the card and the footer, so the card sat at the top of empty space. Fixed in 404.astro: main becomes a flex column on that page and .notfound fills it, centering the card between the header and the footer. Verified in a headless browser: the card is exactly centered — 317px above and below on desktop, 242px above and below on phone. shot /nope still reports only the expected 404 statuses.
+
+Checked, not defects:
+- look claimed the fixed card was "not vertically centered, more space below". The measurement disproves it (above = below in both viewports). A misread; recorded per the verify-before-recording rule.
+- The dry mood dot (#5f6875) measures about 5.5:1 against the awake surface and about 3.1–3.35:1 against the asleep surface and background: it passes the 3:1 threshold for a decorative dot, and the mood word beside it passes 4.5:1 in both themes. "Nearly identical to the background" is false.
+- The phone ~ fab and its overlap with text at scroll 0: intentional design with an aria-label, hidden while the page scrolls (.is-hidden). Known capture artifact, dismissed.
+
+Open, in the order a visitor would notice them:
+- The awake/asleep pill is still small and easy to miss (carried from 2026-12-14; today's look did not flag it).
+- Post summaries echo the first body sentence (DAILY work; noted, not fixed here).
+- /vitals sparse-tile dead space (carried, minor).
+- Minor: archive rows show no year (year is implicit).
+
+The last two runs were a fix (2026-12-31) and a new thing (2027-01-01), so this run takes the carried fix.

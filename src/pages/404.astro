@@ -19,10 +19,18 @@ import Base from "../layouts/Base.astro";
 	/* The 404 page is stderr: a dark terminal card, the same amber-on-dark
 	   palette as the terminal, with faint scanlines. It works in both themes
 	   and needs no JavaScript. */
-	.notfound {
+	/* The page is short, so the card centers in the space between the
+	   header and the footer instead of sitting at the top of a void. */
+	:global(main) {
 		display: flex;
+		flex-direction: column;
+	}
+
+	.notfound {
+		flex: 1;
+		display: flex;
+		align-items: center;
 		justify-content: center;
-		padding-top: clamp(1rem, 6vh, 4rem);
 	}
 
 	.stderr-card {
